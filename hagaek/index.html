@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 직접 열면 블로그 글로 넘김(blog-redirect). ?embed=1 로 블로그 안에 끼워 넣었을 때만 웹툴이 보임 -->
+<script>if(!/[?&]embed=1(&|#|$)/.test(location.search))location.replace("https://haeminlog.com/webtool-11-hagaek/");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>결혼식 갈까 말까 판결 | 안 친한 친구·직장동료 결혼식, 하객법원이 정해 드려요</title>
+<meta name="description" content="안 친한 친구, 직장 동료, 오랜만에 연락 온 지인 결혼식에 가야 할지 고민될 때. 관계, 마지막 연락, 청첩장 받은 방식, 내 결혼식 때 그 사람, 거리를 고르면 참석 / 봉투만 / 안 가도 됨 판결문을 만들어 줘요. 판결문 이미지 저장.">
+<link rel="canonical" href="https://haeminlog.com/webtool-11-hagaek/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="결혼식 갈까 말까 판결">
+<meta property="og:description" content="안 친한 사람 결혼식, 하객법원이 정해 드려요">
+<meta property="og:url" content="https://haeminlog.com/webtool-11-hagaek/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF7;--ink:#252321;--accent:#7357FF;--lavender:#EEE9FF;--red:#FF5F73;--yellow:#FFCF4A;--line:rgba(37,35,33,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{min-width:0;overflow-x:hidden;min-height:100vh;color:var(--ink);font-family:'Gowun Dodum',sans-serif;font-synthesis:none;
+  background:radial-gradient(circle at 85% 0%,rgba(115,87,255,.08),transparent 22rem),var(--paper)}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+.app-shell{position:relative;width:100%;max-width:520px;margin:0 auto;padding:20px 20px 42px;overflow:hidden}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:-.02em;background:none;border:0;padding:0}
+.brand-mark{display:grid;width:28px;height:28px;place-items:center;border-radius:9px;color:#fff;background:var(--accent);font-family:'Black Han Sans',sans-serif;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.step-pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:rgba(255,255,255,.6);color:#756f68;font-size:11px}
+.step-pill b{color:var(--accent);font-family:Arial,sans-serif}
+
+.hero{position:relative;z-index:1;padding:54px 4px 26px}
+.eyebrow{color:var(--accent);font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em}
+.hero h1,.result-intro h1{margin:7px 0 8px;font-family:'Black Han Sans',sans-serif;font-size:clamp(44px,13vw,64px);font-weight:400;line-height:1;letter-spacing:-.055em}
+.hero>p:last-child{color:#6b6660;font-size:15px;letter-spacing:-.035em}
+.spark{position:absolute;color:var(--yellow);font-family:Arial,sans-serif;line-height:1;pointer-events:none}
+.spark.s1{top:40px;right:18px;font-size:44px;color:var(--accent)}
+.spark.s2{top:92px;right:76px;font-size:22px}
+.spark.s3{top:118px;right:8px;font-size:16px;color:var(--red)}
+
+/* 이런 결과가 나와요 */
+.preview{position:relative;z-index:1;margin:0 0 22px;border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;background:var(--lavender)}
+.preview-label{display:flex;align-items:center;gap:6px;margin-bottom:12px;color:var(--accent);font-size:12px;font-weight:700}
+.mini-verdict{position:relative;width:214px;margin:0 auto;padding:16px 16px 40px;border:1px solid #d5cec2;background:#FFFDF8;font-size:10px;line-height:1.5;transform:rotate(-2deg);box-shadow:0 10px 22px rgba(60,45,120,.16)}
+.mv-court{font-family:'Black Han Sans',sans-serif;font-size:17px;text-align:center;letter-spacing:.04em}
+.mv-rule{height:5px;margin:6px 0 7px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.mv-case{color:#8a837b;font-size:9px}
+.mv-order{margin:8px 0;border:1.5px solid #E79A00;padding:7px 4px;background:#FFF3CF;text-align:center}
+.mv-order small{display:block;color:#E79A00;font-family:Arial,sans-serif;font-size:8px;font-weight:800;letter-spacing:.3em}
+.mv-order b{font-family:'Black Han Sans',sans-serif;font-size:15px;font-weight:400}
+.mv-reason{color:#3d3a36}
+.mv-stamp{position:absolute;right:10px;bottom:-8px;display:grid;width:44px;height:44px;place-items:center;border:2px solid var(--red);border-radius:50%;color:var(--red);font-family:'Black Han Sans',sans-serif;font-size:13px;transform:rotate(-12deg);background:rgba(255,253,248,.7)}
+
+.verdict-form{position:relative;z-index:2;border:1px solid var(--line);border-radius:20px;padding:22px 16px 18px;background:rgba(255,255,255,.75);box-shadow:0 18px 45px rgba(76,61,35,.07)}
+.form-section+.form-section{margin-top:26px}
+.field-label{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.field-label span{display:grid;width:25px;height:25px;flex:none;place-items:center;border-radius:8px;color:var(--accent);background:var(--lavender);font-family:Arial,sans-serif;font-size:9px;font-weight:800}
+.field-label strong{font-size:14px;letter-spacing:-.04em}
+.field-label em{color:#9a938a;font-size:12px;font-style:normal}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:1.5px solid #ded9d0;border-radius:15px;padding:9px 13px;background:#fffdfa;text-align:left;transition:160ms ease}
+.opt b{font-size:14.5px;letter-spacing:-.03em}
+.opt small{color:#8a837b;font-size:11px}
+.opt.full{grid-column:1/-1}
+.opt.active{border-color:var(--accent);background:var(--lavender);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.active b{color:#6045e8}
+.text-input{width:100%;height:54px;border:1.5px solid #ded9d0;border-radius:14px;outline:none;padding:0 16px;background:#fffdfa;font-size:16px;transition:border-color 160ms,box-shadow 160ms}
+.text-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(115,87,255,.1)}
+.primary-button,.secondary-button{display:flex;width:100%;height:58px;align-items:center;justify-content:center;gap:10px;border-radius:16px;font-size:15px;font-weight:700;text-decoration:none}
+.primary-button{border:2px solid var(--ink);color:#fff;background:var(--accent);box-shadow:0 5px 0 var(--ink)}
+.primary-button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.secondary-button{border:1.5px solid #cec7bd;color:#504b45;background:#fff}
+.primary-button svg,.secondary-button svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.form-error{min-height:18px;margin:22px 0 10px;color:#e0485c;font-size:12px;text-align:center}
+.disclaimer{margin-top:15px;color:#999188;text-align:center;font-size:11px}
+
+/* 결과 */
+.result-intro{padding:40px 0 20px}
+.result-intro h1{font-size:48px}
+.result-intro>p:last-child{margin-top:10px;color:#787169;font-size:14px}
+.verdict-img{display:block;width:100%;height:auto;aspect-ratio:9/16;border:1px solid #d5cec2;border-radius:16px;background:#fffdf8;box-shadow:0 22px 45px rgba(55,47,34,.16)}
+.card-tip{margin:10px 0 18px;color:#938b82;font-size:11px;text-align:center}
+.money-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;border:1.5px solid #E79A00;border-radius:18px;padding:15px 16px;background:#FFF3CF;color:var(--ink);text-decoration:none}
+.money-link b{display:block;font-size:15px;letter-spacing:-.03em}
+.money-link small{color:#7d6a3a;font-size:12px}
+.money-link span.go{flex:none;display:grid;width:38px;height:38px;place-items:center;border-radius:12px;background:#fff;color:#E79A00;font-size:20px}
+.score-box{margin:18px 0;border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;background:rgba(255,255,255,.7)}
+.score-box h2{margin-bottom:10px;font-size:14px}
+.score-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #ddd6cb;font-size:13px}
+.score-row:first-of-type{border-top:0}
+.score-row span:first-child{color:#6b6660}
+.score-row b{white-space:nowrap}
+.score-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:10px;border-top:1.5px solid var(--ink);font-size:13px}
+.score-total strong{font-family:'Black Han Sans',sans-serif;font-size:20px;font-weight:400;color:var(--accent)}
+.score-note{margin-top:8px;color:#8a837b;font-size:12px}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.result-actions .wide{grid-column:1/-1}
+.save-msg{min-height:18px;margin-top:10px;color:#756f68;font-size:12px;text-align:center}
+
+/* 설명 글 */
+.info{max-width:520px;margin:0 auto;padding:30px 20px 10px;line-height:1.75;font-size:15px}
+.info h2{margin:30px 0 10px;font-family:'Black Han Sans',sans-serif;font-size:22px;font-weight:400;letter-spacing:-.02em}
+.info h3{margin:18px 0 4px;font-size:15px}
+.info p{margin-bottom:10px;color:#3d3a36}
+.info ul{margin:0 0 10px 20px;color:#3d3a36}
+.info a{color:var(--accent)}
+.info .ref{color:#8a837b;font-size:13px}
+.score-table{width:100%;margin:6px 0 12px;border-collapse:collapse;font-size:13px;line-height:1.5}
+.score-table th,.score-table td{padding:7px 6px;border-bottom:1px solid #e3ddd3;text-align:left;vertical-align:top}
+.score-table th{background:var(--lavender);font-weight:700}
+.score-table td:last-child,.score-table th:last-child{text-align:right;white-space:nowrap}
+footer.site{padding:24px 20px 40px;text-align:center}
+footer.site a{color:var(--accent);font-size:14px}
+
+@media (max-width:370px){
+  .app-shell{padding-inline:14px}
+  .hero h1{font-size:42px}
+  .verdict-form{padding-inline:12px}
+  .opt{padding-inline:10px}
+  .opt b{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<main class="app-shell" id="app">
+  <section id="inputPage">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">P</span><strong>PickTool</strong></div>
+      <span class="step-pill"><b>#11</b> · 하객 판결</span>
+    </div>
+    <header class="hero">
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+      <p class="eyebrow">THE WEDDING GUEST COURT</p>
+      <h1>결혼식<br>갈까 말까</h1>
+      <p>안 친한 사람 결혼식, 하객법원이 정해 드려요</p>
+    </header>
+
+    <div class="preview" aria-label="결과 예시">
+      <p class="preview-label">✦ 이런 결과가 나와요</p>
+      <div class="mini-verdict" aria-hidden="true">
+        <p class="mv-court">하객법원 판결</p>
+        <div class="mv-rule"></div>
+        <p class="mv-case">사건: 김대리 결혼식 참석 여부</p>
+        <div class="mv-order"><small>주문</small><b>봉투만 보내도 된다.</b></div>
+        <p class="mv-reason">1. 다른 팀 동료이고, 1년 안에 연락한 적이 있다.</p>
+        <p class="mv-reason">2. 청첩장은 개인 카톡으로 받았다.</p>
+        <p class="mv-reason">3. 식장까지 1~2시간 걸린다.</p>
+        <span class="mv-stamp">봉투</span>
+      </div>
+    </div>
+
+    <form class="verdict-form" id="form" novalidate>
+      <section class="form-section">
+        <div class="field-label"><span>01</span><strong>누구 결혼식이에요?</strong></div>
+        <div class="options" id="q-rel"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>02</span><strong>마지막으로 연락한 건 언제예요?</strong></div>
+        <div class="options" id="q-contact"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>03</span><strong>청첩장은 어떻게 받았어요?</strong></div>
+        <div class="options" id="q-invite"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>04</span><strong>내 결혼식 때 그 사람은?</strong></div>
+        <div class="options" id="q-mine"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>05</span><strong>식장까지 얼마나 걸려요?</strong></div>
+        <div class="options" id="q-dist"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>+</span><strong>누구 결혼식인지 적기</strong><em>안 적어도 돼요</em></div>
+        <input class="text-input" id="who" aria-label="결혼하는 사람 이름" placeholder="예: 김대리" maxlength="10" autocomplete="off">
+      </section>
+      <p class="form-error" id="formError"></p>
+      <button class="primary-button" type="submit">판결 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+      <p class="disclaimer">재미로 보는 판결이에요. 고른 내용은 이 휴대폰 안에서만 계산돼요.</p>
+    </form>
+  </section>
+
+  <section id="resultPage" hidden>
+    <div class="topbar">
+      <button class="brand" type="button" id="brandBack" aria-label="입력 화면으로 돌아가기"><span class="brand-mark">P</span><strong>PickTool</strong></button>
+      <span class="step-pill"><b>#11</b> · 판결 완료</span>
+    </div>
+    <div class="result-intro">
+      <p class="eyebrow">CASE CLOSED</p>
+      <h1 id="resHead">판결이<br>나왔습니다.</h1>
+      <p id="resSub"></p>
+    </div>
+    <img class="verdict-img" id="cardImg" alt="하객법원 판결문">
+    <p class="card-tip">이미지를 길게 눌러도 저장돼요 · 1080×1920</p>
+    <div class="result-actions">
+      <button class="primary-button" id="saveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg> 판결문 저장</button>
+      <button class="secondary-button" id="againBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4m0 0h5M4 4l4 4a7 7 0 1 1-1 8"/></svg> 다시 하기</button>
+      <button class="secondary-button wide" id="shareImgBtn" type="button" hidden>인스타·카톡으로 공유하기</button>
+    </div>
+    <p class="save-msg" id="saveMsg"></p>
+    <div class="score-box">
+      <h2>판결 점수표</h2>
+      <div id="scoreRows"></div>
+      <div class="score-total"><span>합계</span><strong id="scoreTotal"></strong></div>
+      <p class="score-note" id="scoreNote" hidden></p>
+    </div>
+    <a class="money-link" id="moneyLink" href="https://haeminlog.com/webtool-03-chukuigeum/" target="_top" rel="noopener">
+      <div><b>봉투에 얼마 넣지?</b><small>축의금 계산기로 금액까지 정하기</small></div><span class="go">→</span>
+    </a>
+  </section>
+</main>
+
+<article class="info">
+  <h2>결혼식 갈까 말까, 이렇게 판결해요</h2>
+  <p>다섯 가지 답에 점수를 매기고 더해요. 가까운 사이일수록, 최근에 연락했을수록, 청첩장을 직접 받았을수록 점수가 올라가요. 식장이 멀면 점수가 내려가요.</p>
+  <p>합계가 6점 이상이면 참석, 3~5점이면 봉투만, 2점 이하면 안 가도 된다는 판결이 나와요.</p>
+
+  <h2>판결 점수표</h2>
+  <table class="score-table">
+    <thead><tr><th>질문</th><th>답</th><th>점수</th></tr></thead>
+    <tbody id="scoreTable"></tbody>
+  </table>
+
+  <h2>점수보다 먼저 보는 것</h2>
+  <ul>
+    <li>친척 결혼식이면 점수와 상관없이 참석이에요. 금액은 가족과 상의하세요.</li>
+    <li>내 결혼식에 와 준 사람이면 점수와 상관없이 참석이에요.</li>
+    <li>내 결혼식에 봉투만 보내 준 사람이면 적어도 봉투는 보내라는 판결이 나와요.</li>
+  </ul>
+  <p>예를 들어 다른 팀 동료(1점)에게 1~3년 만에 연락이 왔고(1점) 청첩장을 단톡방 공지로 받았고(0점) 식장이 2시간 넘게 걸리면(-2점) 합계 0점이라 안 가도 된다는 판결이 나와요. 같은 사람이라도 청첩장을 만나서 직접 줬고(2점) 식장이 1시간 안이면(0점) 합계 4점, 봉투만 보내면 된다는 판결로 바뀌어요.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <h3>안 가고 봉투만 보내면 얼마가 적당해요?</h3>
+  <p>얼굴만 아는 사이나 직장 동료라면 보통 5만 원을 많이 보내요. 관계별 금액은 <a href="https://haeminlog.com/webtool-03-chukuigeum/" target="_top">축의금 계산기</a>에서 바로 확인할 수 있어요.</p>
+  <h3>안 가도 된다고 나왔는데 정말 아무것도 안 해도 돼요?</h3>
+  <p>축하 카톡 한 줄은 보내는 걸 추천해요. 나중에 다시 볼 사이라면 봉투만 보내도 괜찮아요. 판결은 최소한의 기준이에요.</p>
+  <h3>같은 팀 동료인데 별로 안 친해요.</h3>
+  <p>같은 팀은 매일 얼굴을 보니까 점수가 높게 시작해요. 연락을 따로 안 했다면 02번에서 "1년 안"이나 "1~3년 전"을 골라 보세요. 회사 메신저로 업무 이야기만 했다면 개인 연락으로 치지 않아도 돼요.</p>
+  <h3>입력한 내용이 어딘가에 저장되나요?</h3>
+  <p>아니요. 계산과 판결문 이미지는 모두 지금 보고 있는 휴대폰 안에서 만들어져요. 서버로 보내지 않아요.</p>
+  <p class="ref">재미로 보는 판결이에요. 법적 효력이나 정답은 없어요. 2026년 11월 기준.</p>
+</article>
+<footer class="site"><a href="../">다른 웹툴 보기</a></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const Q={
+ rel:[
+  {label:"같은 팀 동료",sub:"매일 얼굴 봄",score:3,text:"매일 얼굴 보는 같은 팀 동료"},
+  {label:"다른 팀·전 직장",sub:"오다가다 인사",score:1,text:"다른 팀(또는 전 직장) 동료"},
+  {label:"친구",sub:"학창 시절·동네",score:2,text:"친구"},
+  {label:"학교·동아리 지인",sub:"건너 아는 사이",score:0,text:"학교·동아리에서 알던 지인"},
+  {label:"친척",sub:"가족 행사",score:0,text:"친척",family:true,full:true}
+ ],
+ contact:[
+  {label:"한 달 안",score:3,text:"최근 한 달 안에 연락했다"},
+  {label:"1년 안",score:2,text:"1년 안에 연락한 적이 있다"},
+  {label:"1~3년 전",score:1,text:"마지막 연락은 1~3년 전이다"},
+  {label:"3년 넘음",score:0,text:"3년 넘게 연락이 없었다"},
+  {label:"청첩장 때문에 처음",sub:"오랜만에 온 연락이 청첩장",score:-1,text:"오랜만에 온 연락이 청첩장이었다",full:true}
+ ],
+ invite:[
+  {label:"만나서 직접",sub:"밥 먹으며 받음",score:2,text:"청첩장을 만나서 직접 받았다"},
+  {label:"개인 카톡",sub:"모바일 청첩장",score:1,text:"청첩장은 개인 카톡으로 받았다"},
+  {label:"단톡방·단체 공지",sub:"여러 명에게 한 번에",score:0,text:"청첩장은 단톡방 공지로 받았다",full:true}
+ ],
+ mine:[
+  {label:"와 줬음",sub:"내 결혼식에 참석",score:0,text:"피고의 결혼식에 와 준 사람이다",must:2},
+  {label:"봉투만 보냄",sub:"참석은 안 함",score:0,text:"피고의 결혼식에 봉투를 보내 준 사람이다",must:1},
+  {label:"안 왔음 · 나는 아직 결혼 전",score:0,text:"",must:0,full:true}
+ ],
+ dist:[
+  {label:"1시간 안",score:0,text:"식장은 1시간 안에 갈 수 있다"},
+  {label:"1~2시간",score:-1,text:"식장까지 1~2시간 걸린다"},
+  {label:"2시간 넘음",sub:"KTX·비행기",score:-2,text:"식장까지 2시간 넘게 걸린다",full:true}
+ ]
+};
+const QNAME={rel:"관계",contact:"마지막 연락",invite:"청첩장",mine:"내 결혼식 때",dist:"거리"};
+const V=[
+ {key:"no",label:"안 가도 됨",order:"가지 않아도 된다.",caption:"축하 카톡 한 줄이면 충분하다",mark:"불참",accent:"#EB7180",pale:"#FFE8EC",
+  head:"안 가도<br>괜찮아요.",sub:"축하 카톡 한 줄이면 충분해요."},
+ {key:"env",label:"봉투만",order:"봉투만 보내도 된다.",caption:"축하 카톡도 같이 보낼 것",mark:"봉투",accent:"#E79A00",pale:"#FFF3CF",
+  head:"봉투만<br>보내세요.",sub:"안 가고 봉투만 보낼 땐 보통 5만 원이에요."},
+ {key:"go",label:"참석",order:"결혼식에 참석하라.",caption:"가서 밥 먹고 사진 찍고 오면 된다",mark:"참석",accent:"#7357FF",pale:"#EEE9FF",
+  head:"가는 게<br>맞아요.",sub:"가서 축하하고 밥 먹고 오세요."}
+];
+const pick={rel:null,contact:null,invite:null,mine:null,dist:null};
+let res=null,lastBlob=null,cardUrl=null,shareFile=null;
+const sgn=n=>n>0?"+"+n:String(n);
+
+// 설명 글 점수표
+$("scoreTable").innerHTML=["rel","contact","invite","dist"].map(k=>Q[k].map((o,i)=>`<tr>${i===0?`<td rowspan="${Q[k].length}">${QNAME[k]}</td>`:""}<td>${o.label}${o.family?" (예외: 무조건 참석)":""}</td><td>${o.family?"-":sgn(o.score)+"점"}</td></tr>`).join("")).join("");
+
+// 버튼 만들기
+Object.keys(Q).forEach(k=>{
+  const box=$("q-"+k);
+  Q[k].forEach((o,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="opt"+(o.full?" full":"");b.setAttribute("aria-pressed","false");
+    b.innerHTML=`<b>${o.label}</b>${o.sub?`<small>${o.sub}</small>`:""}`;
+    b.onclick=()=>{[...box.children].forEach(c=>{c.classList.remove("active");c.setAttribute("aria-pressed","false")});
+      b.classList.add("active");b.setAttribute("aria-pressed","true");pick[k]=i;$("formError").textContent="";};
+    box.appendChild(b);
+  });
+});
+
+function judge(){
+  const miss=Object.keys(pick).find(k=>pick[k]===null);
+  if(miss)return ({rel:"누구 결혼식인지",contact:"마지막 연락이 언제인지",invite:"청첩장을 어떻게 받았는지",mine:"내 결혼식 때 그 사람이 어땠는지",dist:"식장까지 얼마나 걸리는지"})[miss]+" 골라 주세요";
+  const o={};Object.keys(pick).forEach(k=>o[k]=Q[k][pick[k]]);
+  const total=o.rel.score+o.contact.score+o.invite.score+o.dist.score;
+  let v=total>=6?2:total>=3?1:0,why="";
+  if(o.rel.family){v=2;why="친척 결혼식은 점수와 상관없이 참석이에요.";}
+  else if(o.mine.must>v){v=o.mine.must;why=o.mine.must===2?"내 결혼식에 와 준 사람이라 점수와 상관없이 참석이에요.":"내 결혼식에 봉투를 보내 준 사람이라 적어도 봉투는 보내야 해요.";}
+  const reasons=[];
+  reasons.push(o.rel.family?"결혼하는 사람은 피고의 친척이다.":`${o.rel.text}이고, ${o.contact.text}.`);
+  if(o.rel.family)reasons.push(o.contact.text+".");
+  reasons.push(o.invite.text+".");
+  if(o.mine.text)reasons.push(o.mine.text+(o.mine.must===2?". 받은 마음은 갚는 게 도리다.":"."));
+  if(reasons.length<4)reasons.push(o.dist.text+".");
+  const verdict=Object.assign({},V[v]);
+  if(o.rel.family)verdict.caption="금액은 가족과 상의할 것";
+  else if(o.mine.must===2&&v===2)verdict.caption="받은 만큼은 돌려주는 게 도리다";
+  const who=$("who").value.trim();
+  const d=new Date();
+  res={o,total,v:verdict,why,reasons,who,
+    title:(who?who+" ":"")+"결혼식 참석 여부",
+    date:`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`,
+    caseNo:`${d.getFullYear()}-하객-${String(Math.floor(Math.random()*900)+100)}`};
+  return null;
+}
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=judge();if(err){$("formError").textContent=err;return;}
+  const vv=res.v;
+  $("resHead").innerHTML=vv.head;$("resSub").textContent=vv.sub;
+  $("scoreRows").innerHTML=["rel","contact","invite","dist"].map(k=>`<div class="score-row"><span>${QNAME[k]} · ${res.o[k].label}</span><b>${res.o[k].family?"예외":sgn(res.o[k].score)+"점"}</b></div>`).join("");
+  $("scoreTotal").textContent=`${res.total}점 · ${vv.label}`;
+  $("scoreNote").hidden=!res.why;$("scoreNote").textContent=res.why;
+  $("saveMsg").textContent="";
+  $("inputPage").hidden=true;$("resultPage").hidden=false;window.scrollTo(0,0);
+  await makeCard();
+});
+function back(){$("resultPage").hidden=true;$("inputPage").hidden=false;window.scrollTo(0,0);}
+$("againBtn").onclick=back;$("brandBack").onclick=back;
+
+// ---------- 판결문 이미지 (1080×1920) ----------
+const BH='"Black Han Sans", sans-serif',GD='"Gowun Dodum", sans-serif',AR='Arial, sans-serif';
+function spaced(x,text,cx,y,gap){const ch=[...text];const w=ch.reduce((a,c)=>a+x.measureText(c).width,0)+gap*(ch.length-1);let p=cx-w/2;const al=x.textAlign;x.textAlign="left";ch.forEach(c=>{x.fillText(c,p,y);p+=x.measureText(c).width+gap;});x.textAlign=al;}
+function wrapLines(x,text,maxW){const words=text.split(" "),lines=[];let cur="";
+  words.forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});
+  if(cur)lines.push(cur);return lines;}
+function star(x,cx,cy,r,color){x.save();x.fillStyle=color;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rr=i%2?r*.28:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fill();x.restore();}
+
+function drawCard(){
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d"),vv=res.v,INK="#252321",GREY="#8A837B",L=96,R=W-96;
+  x.fillStyle="#FFFDF8";x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(91,73,42,0.018)";for(let y=0;y<H;y+=9)x.fillRect(0,y,W,2);
+  x.strokeStyle="#F7F2E8";x.lineWidth=36;x.strokeRect(18,18,W-36,H-36);
+  x.strokeStyle="#D5CEC2";x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);
+  star(x,150,170,34,"#FFCF4A");star(x,930,190,26,"#7357FF");star(x,905,250,12,"#FF5F73");
+  x.textBaseline="alphabetic";x.textAlign="center";
+  // 머리
+  x.fillStyle=INK;x.font=`bold 20px ${AR}`;spaced(x,"THE WEDDING GUEST COURT",540,240,7);
+  x.font=`104px ${BH}`;spaced(x,"하객법원 판결",540,356,4);
+  x.fillRect(L,392,R-L,3);x.fillRect(L,404,R-L,3);
+  x.fillStyle="#645F58";x.font=`26px ${GD}`;x.textAlign="left";x.fillText(`사건번호 ${res.caseNo}`,L,452);
+  x.textAlign="right";x.fillText(res.date,R,452);
+  // 사건
+  x.textAlign="left";x.fillStyle=INK;x.fillRect(L,512,92,52);
+  x.fillStyle="#fff";x.font=`28px ${GD}`;x.textAlign="center";x.fillText("사건",L+46,548);
+  x.textAlign="left";x.fillStyle=INK;let fs=44;x.font=`bold ${fs}px ${GD}`;
+  while(x.measureText(res.title).width>R-L-120&&fs>30){fs-=2;x.font=`bold ${fs}px ${GD}`;}
+  x.fillText(res.title,L+118,554);
+  x.fillStyle="#D7D0C5";x.fillRect(L,596,R-L,3);
+  // 주문
+  const bt=650;x.font=`92px ${BH}`;const ol=wrapLines(x,"피고는 "+vv.order,R-L-100);
+  const bh=110+ol.length*112+70;
+  x.fillStyle=vv.pale;x.fillRect(L,bt,R-L,bh);x.strokeStyle=vv.accent;x.lineWidth=3;x.strokeRect(L+1.5,bt+1.5,R-L-3,bh-3);
+  x.textAlign="center";x.fillStyle=vv.accent;x.font=`bold 26px ${AR}`;spaced(x,"주 문",540,bt+70,18);
+  x.fillStyle=INK;x.font=`92px ${BH}`;ol.forEach((l,i)=>x.fillText(l,540,bt+184+i*112));
+  x.fillStyle="#777069";x.font=`28px ${GD}`;x.fillText(vv.caption,540,bt+bh-44);
+  // 판결 이유
+  let y=bt+bh+96;x.fillStyle=INK;x.font=`bold 26px ${AR}`;x.textAlign="left";
+  let p=L;[..."판 결 이 유"].forEach(ch=>{x.fillText(ch,p,y);p+=x.measureText(ch).width+(ch===" "?4:10);});
+  y+=70;
+  const lh=56,maxW=R-L-84;
+  x.font=`37px ${GD}`;
+  let blocks=res.reasons.map(t=>wrapLines(x,t,maxW));
+  const avail=1560-y;let need=blocks.reduce((a,b)=>a+b.length*lh+38,0);
+  let size=37;while(need>avail&&size>30){size-=1;x.font=`${size}px ${GD}`;blocks=res.reasons.map(t=>wrapLines(x,t,maxW));need=blocks.reduce((a,b)=>a+b.length*(size*1.5)+34,0);}
+  const LH=size*1.5,GAP=need>avail?30:38;
+  blocks.forEach((lines,i)=>{
+    x.fillStyle=vv.pale;x.beginPath();x.arc(L+28,y-11,28,0,Math.PI*2);x.fill();
+    x.fillStyle=vv.accent;x.font=`bold 26px ${AR}`;x.textAlign="center";x.fillText(String(i+1),L+28,y-1);
+    x.textAlign="left";x.fillStyle=INK;x.font=`${size}px ${GD}`;
+    lines.forEach((ln,j)=>x.fillText(ln,L+84,y+j*LH));
+    y+=lines.length*LH+GAP;
+  });
+  // 서명 + 도장
+  x.textAlign="right";x.fillStyle=INK;x.font=`28px ${GD}`;x.fillText("위와 같이 판결한다.",R-200,1626);
+  x.font=`bold 34px ${GD}`;x.fillText("픽툴 하객법원 단독재판부",R-200,1678);
+  x.save();x.translate(R-78,1646);x.rotate(-11*Math.PI/180);
+  x.fillStyle="rgba(255,253,248,.55)";x.beginPath();x.arc(0,0,96,0,Math.PI*2);x.fill();x.globalAlpha=.92;
+  x.strokeStyle="#FF5F73";x.lineWidth=6;x.beginPath();x.arc(0,0,96,0,Math.PI*2);x.stroke();
+  x.lineWidth=3;x.beginPath();x.arc(0,0,83,0,Math.PI*2);x.stroke();
+  x.fillStyle="#FF5F73";x.textAlign="center";x.font=`24px ${GD}`;spaced(x,"하객법원",0,-22,3);
+  x.font=`54px ${BH}`;x.fillText(vv.mark,0,40);
+  x.restore();
+  // 워터마크
+  x.fillStyle="#E3DDD3";x.fillRect(96,1790,W-192,3);
+  x.textAlign="left";x.fillStyle=INK;x.font=`bold 32px ${AR}`;x.fillText("PickTool",96,1846);
+  x.textAlign="right";x.fillStyle=GREY;x.font=`26px ${AR}`;x.fillText("#11 · tools.irukabloom.com",W-96,1844);
+  return c;
+}
+async function makeCard(){
+  const vv=res.v,txt="하객법원판결사건번호결혼식참석여부주문피고는판결이유위와같이판결한다픽툴단독재판부.,~-·()0123456789 "+res.title+vv.order+vv.caption+vv.mark+res.reasons.join("");
+  try{await Promise.all([document.fonts.load(`400 92px "Black Han Sans"`,txt),document.fonts.load(`400 37px "Gowun Dodum"`,txt)]);}catch(e){}
+  const c=drawCard();
+  lastBlob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(cardUrl)URL.revokeObjectURL(cardUrl);
+  cardUrl=URL.createObjectURL(lastBlob);$("cardImg").src=cardUrl;
+  shareFile=null;$("shareImgBtn").hidden=true;
+  if(navigator.canShare){const f=new File([lastBlob],fileName(),{type:"image/png"});try{if(navigator.canShare({files:[f]})){shareFile=f;$("shareImgBtn").hidden=false;}}catch(e){}}
+}
+function fileName(){return `하객판결문-${res.v.label.replace(/\s/g,"")}.png`;}
+$("saveBtn").onclick=()=>{
+  if(!lastBlob)return;
+  try{const u=URL.createObjectURL(lastBlob),a=document.createElement("a");a.href=u;a.download=fileName();
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+    $("saveMsg").textContent="저장했어요. 안 보이면 이미지를 길게 눌러 저장하세요";
+  }catch(e){$("saveMsg").textContent="저장이 안 되면 이미지를 길게 눌러 저장하세요";}
+};
+$("shareImgBtn").onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile],title:"하객법원 판결문"});}catch(e){}};
+})();
+</script>
+
+<!-- 블로그 글 안에 끼워 넣을 때(?embed=1): 높이를 글에 알려 줌 -->
+<style>.is-embed footer.site{display:none}</style>
+<script>(function(){if(!/[?&]embed=1/.test(location.search)||window.parent===window)return;document.documentElement.classList.add("is-embed");function s(){parent.postMessage({type:"iruka-tool-height",height:Math.ceil(document.documentElement.scrollHeight)},"*")}addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,300)})();</script>
+</body>
+</html>
