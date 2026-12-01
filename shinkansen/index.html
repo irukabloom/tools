@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 직접 열면 블로그 글로 넘김(blog-redirect). ?embed=1 로 블로그 안에 끼워 넣었을 때만 웹툴이 보임 -->
+<script>if(!/[?&]embed=1(&|#|$)/.test(location.search))location.replace("https://haeminlog.com/webtool-12-shinkansen/");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신칸센 캐리어 판정기 | 내 캐리어 특대 수하물 예약 필요할까? 160cm 계산</title>
+<meta name="description" content="신칸센에 캐리어 들고 탈 때 특대 수하물 좌석 예약이 필요한지 바로 알려 줘요. 노선과 캐리어 인치(20·24·26·28·30·32) 또는 세 변 길이를 넣으면 세 변 합 160cm·250cm 기준 판정, 들어가는 코인로커 크기, 예약 없이 탔을 때 수수료 1,000엔까지. 판정 카드 이미지 저장.">
+<link rel="canonical" href="https://haeminlog.com/webtool-12-shinkansen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="신칸센 캐리어 판정기">
+<meta property="og:description" content="내 캐리어, 신칸센 특대석 예약해야 할까?">
+<meta property="og:url" content="https://haeminlog.com/webtool-12-shinkansen/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF7;--ink:#252321;--accent:#7357FF;--lavender:#EEE9FF;--blue:#2F6BFF;--sky:#E7EEFF;--red:#FF5F73;--yellow:#FFCF4A;--line:rgba(37,35,33,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{min-width:0;overflow-x:hidden;min-height:100vh;color:var(--ink);font-family:'Gowun Dodum',sans-serif;font-synthesis:none;
+  background:radial-gradient(circle at 85% 0%,rgba(47,107,255,.08),transparent 22rem),var(--paper)}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+.app-shell{position:relative;width:100%;max-width:520px;margin:0 auto;padding:20px 20px 42px;overflow:hidden}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:-.02em;background:none;border:0;padding:0}
+.brand-mark{display:grid;width:28px;height:28px;place-items:center;border-radius:9px;color:#fff;background:var(--accent);font-family:'Black Han Sans',sans-serif;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.step-pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:rgba(255,255,255,.6);color:#756f68;font-size:11px}
+.step-pill b{color:var(--accent);font-family:Arial,sans-serif}
+
+.hero{position:relative;z-index:1;padding:54px 4px 26px}
+.eyebrow{color:var(--blue);font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em}
+.hero h1,.result-intro h1{margin:7px 0 8px;font-family:'Black Han Sans',sans-serif;font-size:clamp(44px,13vw,64px);font-weight:400;line-height:1;letter-spacing:-.055em}
+.hero>p:last-child{color:#6b6660;font-size:15px;letter-spacing:-.035em}
+.spark{position:absolute;color:var(--yellow);font-family:Arial,sans-serif;line-height:1;pointer-events:none}
+.spark.s1{top:40px;right:18px;font-size:44px;color:var(--blue)}
+.spark.s2{top:92px;right:76px;font-size:22px}
+.spark.s3{top:118px;right:8px;font-size:16px;color:var(--accent)}
+
+/* 이런 결과가 나와요 */
+.preview{position:relative;z-index:1;margin:0 0 22px;border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;background:var(--sky)}
+.preview-label{display:flex;align-items:center;gap:6px;margin-bottom:12px;color:var(--blue);font-size:12px;font-weight:700}
+.mini-ticket{position:relative;width:220px;margin:0 auto;border:1px solid #cfd8ea;border-radius:12px;background:#FFFDF8;font-size:10px;line-height:1.45;transform:rotate(-2deg);box-shadow:0 10px 22px rgba(30,60,140,.16);overflow:hidden}
+.mt-head{padding:9px 12px;background:var(--blue);color:#fff}
+.mt-head small{display:block;font-family:Arial,sans-serif;font-size:7px;font-weight:800;letter-spacing:.2em;opacity:.8}
+.mt-head b{font-family:'Black Han Sans',sans-serif;font-size:15px;font-weight:400}
+.mt-body{padding:9px 12px 12px}
+.mt-route{color:#8a837b;font-size:9px}
+.mt-verdict{margin:7px 0;border:1.5px solid #E79A00;border-radius:8px;padding:6px 4px;background:#FFF3CF;text-align:center;font-family:'Black Han Sans',sans-serif;font-size:15px}
+.mt-num{font-family:'Black Han Sans',sans-serif;font-size:24px;line-height:1}
+.mt-num small{font-family:'Gowun Dodum',sans-serif;font-size:10px;color:#8a837b}
+.mt-bar{position:relative;height:6px;margin:6px 0 4px;border-radius:9px;background:#ece6db}
+.mt-bar i{position:absolute;left:0;top:0;bottom:0;width:67%;border-radius:9px;background:#E79A00}
+.mt-bar em{position:absolute;left:61%;top:-3px;width:2px;height:12px;background:var(--ink)}
+.mt-locker{color:#3d3a36;font-size:9px}
+.mt-stamp{position:absolute;right:8px;top:44px;display:grid;width:40px;height:40px;place-items:center;border:2px solid var(--red);border-radius:50%;color:var(--red);font-family:'Black Han Sans',sans-serif;font-size:12px;transform:rotate(-12deg);background:rgba(255,253,248,.7)}
+
+.check-form{position:relative;z-index:2;border:1px solid var(--line);border-radius:20px;padding:22px 16px 18px;background:rgba(255,255,255,.75);box-shadow:0 18px 45px rgba(76,61,35,.07)}
+.form-section+.form-section{margin-top:26px}
+.field-label{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.field-label span{display:grid;width:25px;height:25px;flex:none;place-items:center;border-radius:8px;color:var(--accent);background:var(--lavender);font-family:Arial,sans-serif;font-size:9px;font-weight:800}
+.field-label strong{font-size:14px;letter-spacing:-.04em}
+.field-label em{color:#9a938a;font-size:12px;font-style:normal}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.options.three{grid-template-columns:1fr 1fr 1fr}
+.opt{display:flex;min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:1.5px solid #ded9d0;border-radius:15px;padding:9px 13px;background:#fffdfa;text-align:left;transition:160ms ease}
+.options.three .opt{align-items:center;text-align:center;padding:8px 4px}
+.opt b{font-size:14.5px;letter-spacing:-.03em}
+.opt small{color:#8a837b;font-size:11px}
+.opt.full{grid-column:1/-1}
+.opt.active{border-color:var(--accent);background:var(--lavender);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.active b{color:#6045e8}
+.bag{border:1px dashed #d9d2c6;border-radius:16px;padding:14px 12px 12px;background:#fffdf9}
+.bag+.bag{margin-top:12px}
+.bag-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700}
+.bag-title button{border:0;background:none;color:#9a938a;font-size:12px}
+.dims{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.dims label{display:block;color:#8a837b;font-size:11px;margin-bottom:4px;text-align:center}
+.dim-input{width:100%;height:50px;border:1.5px solid #ded9d0;border-radius:13px;outline:none;padding:0 6px;background:#fff;font-size:18px;text-align:center;transition:border-color 160ms,box-shadow 160ms}
+.dim-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(115,87,255,.1)}
+.dim-sum{margin-top:10px;color:#6b6660;font-size:12px;text-align:center}
+.dim-sum b{color:var(--ink);font-size:14px}
+.hint{margin-top:8px;color:#9a938a;font-size:11px;text-align:center}
+.add-bag{width:100%;height:50px;margin-top:12px;border:1.5px dashed #cec7bd;border-radius:14px;background:none;color:#6b6660;font-size:14px}
+.primary-button,.secondary-button{display:flex;width:100%;height:58px;align-items:center;justify-content:center;gap:10px;border-radius:16px;font-size:15px;font-weight:700;text-decoration:none}
+.primary-button{border:2px solid var(--ink);color:#fff;background:var(--accent);box-shadow:0 5px 0 var(--ink)}
+.primary-button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.secondary-button{border:1.5px solid #cec7bd;color:#504b45;background:#fff}
+.primary-button svg,.secondary-button svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.form-error{min-height:18px;margin:22px 0 10px;color:#e0485c;font-size:12px;text-align:center}
+.disclaimer{margin-top:15px;color:#999188;text-align:center;font-size:11px}
+
+/* 결과 */
+.result-intro{padding:40px 0 20px}
+.result-intro h1{font-size:46px}
+.result-intro>p:last-child{margin-top:10px;color:#787169;font-size:14px}
+.ticket-img{display:block;width:100%;height:auto;aspect-ratio:9/16;border:1px solid #d5cec2;border-radius:16px;background:#fffdf8;box-shadow:0 22px 45px rgba(55,47,34,.16)}
+.card-tip{margin:10px 0 18px;color:#938b82;font-size:11px;text-align:center}
+.detail-box{margin:18px 0;border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;background:rgba(255,255,255,.7)}
+.detail-box h2{margin-bottom:10px;font-size:14px}
+.detail-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #ddd6cb;font-size:13px}
+.detail-row:first-of-type{border-top:0}
+.detail-row span:first-child{color:#6b6660}
+.detail-row b{text-align:right}
+.detail-note{margin-top:8px;color:#8a837b;font-size:12px;line-height:1.6}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.result-actions .wide{grid-column:1/-1}
+.save-msg{min-height:18px;margin-top:10px;color:#756f68;font-size:12px;text-align:center}
+
+/* 설명 글 */
+.info{max-width:520px;margin:0 auto;padding:30px 20px 10px;line-height:1.75;font-size:15px}
+.info h2{margin:30px 0 10px;font-family:'Black Han Sans',sans-serif;font-size:22px;font-weight:400;letter-spacing:-.02em}
+.info h3{margin:18px 0 4px;font-size:15px}
+.info p{margin-bottom:10px;color:#3d3a36}
+.info ul{margin:0 0 10px 20px;color:#3d3a36}
+.info a{color:var(--accent);word-break:break-all}
+.info .ref{color:#8a837b;font-size:13px}
+.tbl{width:100%;margin:6px 0 12px;border-collapse:collapse;font-size:13px;line-height:1.5}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid #e3ddd3;text-align:left;vertical-align:top}
+.tbl th{background:var(--sky);font-weight:700}
+footer.site{padding:24px 20px 40px;text-align:center}
+footer.site a{color:var(--accent);font-size:14px}
+
+@media (max-width:370px){
+  .app-shell{padding-inline:14px}
+  .hero h1{font-size:42px}
+  .check-form{padding-inline:12px}
+  .opt{padding-inline:10px}
+  .opt b{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<main class="app-shell" id="app">
+  <section id="inputPage">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">P</span><strong>PickTool</strong></div>
+      <span class="step-pill"><b>#12</b> · 캐리어 판정</span>
+    </div>
+    <header class="hero">
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+      <p class="eyebrow">SHINKANSEN LUGGAGE CHECK</p>
+      <h1>신칸센<br>캐리어 판정기</h1>
+      <p>내 캐리어, 특대석 예약해야 할까?</p>
+    </header>
+
+    <div class="preview" aria-label="결과 예시">
+      <p class="preview-label">✦ 이런 결과가 나와요</p>
+      <div class="mini-ticket" aria-hidden="true">
+        <div class="mt-head"><small>LUGGAGE TICKET</small><b>캐리어 승차 판정서</b></div>
+        <div class="mt-body">
+          <p class="mt-route">도카이도·산요 신칸센 · 30인치</p>
+          <div class="mt-verdict">특대석 예약 필요</div>
+          <p class="mt-num">168<small> cm · 세 변 합</small></p>
+          <div class="mt-bar"><i></i><em></em></div>
+          <p class="mt-locker">160cm보다 8cm 커요 · 코인로커 특대형 OK</p>
+        </div>
+        <span class="mt-stamp">예약</span>
+      </div>
+    </div>
+
+    <form class="check-form" id="form" novalidate>
+      <section class="form-section">
+        <div class="field-label"><span>01</span><strong>어느 신칸센을 타요?</strong></div>
+        <div class="options" id="q-line"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>02</span><strong>캐리어 크기는요?</strong><em>인치를 고르거나 직접 입력</em></div>
+        <div id="bags"></div>
+        <button class="add-bag" type="button" id="addBag">+ 캐리어 하나 더 (최대 2개)</button>
+      </section>
+      <p class="form-error" id="formError"></p>
+      <button class="primary-button" type="submit">판정 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+      <p class="disclaimer">참고용이에요 · 2026년 12월 1일 JR 공식 안내 기준 · 입력한 숫자는 이 휴대폰 안에서만 계산돼요.</p>
+    </form>
+  </section>
+
+  <section id="resultPage" hidden>
+    <div class="topbar">
+      <button class="brand" type="button" id="brandBack" aria-label="입력 화면으로 돌아가기"><span class="brand-mark">P</span><strong>PickTool</strong></button>
+      <span class="step-pill"><b>#12</b> · 판정 완료</span>
+    </div>
+    <div class="result-intro">
+      <p class="eyebrow">CHECK COMPLETE</p>
+      <h1 id="resHead"></h1>
+      <p id="resSub"></p>
+    </div>
+    <img class="ticket-img" id="cardImg" alt="캐리어 승차 판정서">
+    <p class="card-tip">이미지를 길게 눌러도 저장돼요 · 1080×1920</p>
+    <div class="result-actions">
+      <button class="primary-button" id="saveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg> 판정서 저장</button>
+      <button class="secondary-button" id="againBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4m0 0h5M4 4l4 4a7 7 0 1 1-1 8"/></svg> 다시 하기</button>
+      <button class="secondary-button wide" id="shareImgBtn" type="button" hidden>인스타·카톡으로 공유하기</button>
+    </div>
+    <p class="save-msg" id="saveMsg"></p>
+    <div class="detail-box">
+      <h2>자세히 보기</h2>
+      <div id="detailRows"></div>
+      <p class="detail-note" id="detailNote"></p>
+    </div>
+  </section>
+</main>
+
+<article class="info">
+  <h2>신칸센 캐리어, 이렇게 판정해요</h2>
+  <p>캐리어의 높이, 폭, 두께를 더한 값(세 변 합)으로 판정해요. 바퀴와 손잡이까지 포함한 길이예요.</p>
+  <table class="tbl">
+    <thead><tr><th>세 변 합</th><th>도카이도·산요·규슈·니시큐슈</th><th>도호쿠·호쿠리쿠 등</th></tr></thead>
+    <tbody>
+      <tr><td>160cm 이하</td><td>예약 없이 탈 수 있어요</td><td>예약 없이 탈 수 있어요</td></tr>
+      <tr><td>160cm 초과<br>250cm 이하</td><td>「특대 수하물 스페이스 붙은 좌석」 예약 필요. 추가 요금 없음. 예약 없이 타면 1,000엔</td><td>예약 제도 없음. 짐칸에 자유롭게 둠</td></tr>
+      <tr><td>250cm 초과</td><td>갖고 탈 수 없어요</td><td>갖고 탈 수 없어요</td></tr>
+    </tbody>
+  </table>
+  <p>세 변 합이 250cm 안이어도 길이가 2m를 넘거나 무게가 30kg을 넘으면 갖고 탈 수 없어요. 한 사람이 갖고 탈 수 있는 짐은 2개까지예요. 우산, 지팡이, 핸드백은 개수에 넣지 않아요.</p>
+
+  <h2>인치별 평균 크기</h2>
+  <p>인치를 고르면 아래 크기가 들어가요. 브랜드마다 2~5cm씩 달라서, 줄자로 재서 고쳐 넣는 게 가장 정확해요.</p>
+  <table class="tbl">
+    <thead><tr><th>인치</th><th>높이×폭×두께</th><th>세 변 합</th></tr></thead>
+    <tbody id="inchTable"></tbody>
+  </table>
+  <p>28인치는 160cm 근처라서 제품에 따라 특대 수하물이 되기도 해요. 28인치 이상이면 꼭 재 보세요.</p>
+
+  <h2>코인로커 크기</h2>
+  <p>도쿄 도큐선 역 코인로커 크기(가장 작은 칸 기준)로 판정해요. 캐리어를 세우거나 눕혀서 넣는 경우까지 계산해요.</p>
+  <table class="tbl">
+    <thead><tr><th>종류</th><th>높이×폭×깊이</th><th>요금 예시</th></tr></thead>
+    <tbody id="lockerTable"></tbody>
+  </table>
+  <p>역과 회사마다 크기와 요금이 달라요. 오사카 긴테쓰선 역은 특대 칸 높이가 102~113cm로 더 커요. 문 입구가 칸보다 좁거나 손잡이가 걸릴 수 있으니 여유가 2~3cm밖에 없으면 다른 칸도 봐 두세요.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <h3>특대석은 어떻게 예약해요?</h3>
+  <p>지정석을 살 때 「특대 수하물 스페이스 붙은 좌석」을 고르면 돼요. 스마트EX, JR서일본 e5489, 역 창구와 지정석 발매기에서 살 수 있어요. 일반 지정석과 값이 같고 추가 요금은 없어요. 탑승 1개월 전 오전 10시부터 팔아요.</p>
+  <h3>예약 안 하고 큰 캐리어를 갖고 타면요?</h3>
+  <p>차내에서 1,000엔(세금 포함)을 내고, 승무원이 안내하는 곳에 캐리어를 둬야 해요. 특대석 수가 정해져 있어서 연휴에는 일찍 예약하는 게 좋아요. 전석 자유석 열차는 예약이 필요 없어요.</p>
+  <h3>도호쿠·호쿠리쿠 신칸센도 예약해야 해요?</h3>
+  <p>아니요. 도호쿠, 홋카이도, 아키타, 야마가타, 조에쓰, 호쿠리쿠 신칸센은 짐칸 예약이 필요 없어요. 다만 스키 시즌처럼 붐빌 때는 짐칸이 차 있을 수 있어요.</p>
+  <h3>20인치 기내용 캐리어도 예약해야 해요?</h3>
+  <p>아니요. 20인치는 세 변 합이 보통 115cm 정도라 예약 없이 탈 수 있어요.</p>
+  <h3>입력한 내용이 어딘가에 저장되나요?</h3>
+  <p>아니요. 계산과 판정서 이미지는 모두 지금 보고 있는 휴대폰 안에서 만들어져요. 서버로 보내지 않아요.</p>
+  <p class="ref">참고용이에요. 2026년 12월 1일에 확인한 JR서일본(jr-odekake.net), JR규슈, 스마트EX, JR동일본 짐칸 안내, 도큐 코인로커 안내 기준이에요. 규정은 바뀔 수 있으니 타기 전에 JR 공식 안내를 확인하세요.</p>
+</article>
+<footer class="site"><a href="../">다른 웹툴 보기</a></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const LINES=[
+ {label:"도카이도·산요",sub:"도쿄·나고야·교토·오사카·히로시마",rule:true,name:"도카이도·산요 신칸센",full:true},
+ {label:"규슈·니시큐슈",sub:"하카타·구마모토·가고시마·나가사키",rule:true,name:"규슈·니시큐슈 신칸센",full:true},
+ {label:"도호쿠·호쿠리쿠 등",sub:"센다이·가나자와·니가타·홋카이도",rule:false,name:"도호쿠·호쿠리쿠 등 신칸센",full:true}
+];
+const INCH=[
+ {in:20,d:[55,38,23],sub:"기내용"},{in:24,d:[65,43,26],sub:"3~5박"},{in:26,d:[70,47,28],sub:"5~7박"},
+ {in:28,d:[77,52,31],sub:"일주일+"},{in:30,d:[81,55,32],sub:"장기"},{in:32,d:[86,58,34],sub:"이민급"}
+];
+// 도큐 공식 코인로커(가장 작은 칸, cm 높이×폭×깊이)
+const LOCKERS=[
+ {name:"소형",d:[31.6,34.2,57.5],price:"500엔"},
+ {name:"대형",d:[50.2,34.2,57.5],price:"600엔"},
+ {name:"특대형",d:[84.3,34.2,57.5],price:"900엔"}
+];
+const DIMNAME=["높이","폭","두께"];
+let line=null,bags=[],res=null,lastBlob=null,cardUrl=null,shareFile=null;
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+
+// 설명 글 표
+$("inchTable").innerHTML=INCH.map(o=>`<tr><td>${o.in}인치</td><td>${o.d.join("×")}cm</td><td>${o.d[0]+o.d[1]+o.d[2]}cm</td></tr>`).join("");
+$("lockerTable").innerHTML=LOCKERS.map(l=>`<tr><td>${l.name}</td><td>${l.d.join("×")}cm</td><td>${l.price}</td></tr>`).join("");
+
+// 노선 버튼
+const lineBox=$("q-line");
+LINES.forEach((o,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="opt"+(o.full?" full":"");b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<b>${o.label}</b><small>${o.sub}</small>`;
+  b.onclick=()=>{[...lineBox.children].forEach(c=>{c.classList.remove("active");c.setAttribute("aria-pressed","false")});
+    b.classList.add("active");b.setAttribute("aria-pressed","true");line=i;$("formError").textContent="";};
+  lineBox.appendChild(b);
+});
+
+// 캐리어 입력 칸
+function addBag(){
+  const idx=bags.length;if(idx>=2)return;
+  const el=document.createElement("div");el.className="bag";
+  el.innerHTML=`<div class="bag-title"><span>캐리어 ${idx+1}</span>${idx?'<button type="button" class="rm">빼기</button>':""}</div>
+   <div class="options three chips"></div>
+   <div class="dims">${DIMNAME.map((n,k)=>`<div><label>${n} (cm)</label><input class="dim-input" inputmode="decimal" aria-label="캐리어 ${idx+1} ${n} cm" data-k="${k}" placeholder="-"></div>`).join("")}</div>
+   <p class="dim-sum">세 변 합 <b>-</b></p>
+   <p class="hint">바퀴·손잡이까지 포함해서 재 주세요</p>`;
+  const bag={el,inch:null};bags.push(bag);
+  const chips=el.querySelector(".chips"),inputs=[...el.querySelectorAll(".dim-input")];
+  INCH.forEach(o=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=`<b>${o.in}인치</b><small>${o.sub}</small>`;
+    b.onclick=()=>{[...chips.children].forEach(c=>c.classList.remove("active"));b.classList.add("active");bag.inch=o.in;
+      inputs.forEach((inp,k)=>inp.value=o.d[k]);update(bag);$("formError").textContent="";};
+    chips.appendChild(b);
+  });
+  inputs.forEach(inp=>inp.addEventListener("input",()=>{
+    const o=INCH.find(o=>o.in===bag.inch);
+    if(o&&inputs.some((x,k)=>parseFloat(x.value)!==o.d[k])){bag.inch=null;[...chips.children].forEach(c=>c.classList.remove("active"));}
+    update(bag);$("formError").textContent="";}));
+  const rm=el.querySelector(".rm");if(rm)rm.onclick=()=>{el.remove();bags.splice(bags.indexOf(bag),1);$("addBag").hidden=false;};
+  $("bags").appendChild(el);
+  $("addBag").hidden=bags.length>=2;
+}
+function dimsOf(bag){return [...bag.el.querySelectorAll(".dim-input")].map(i=>parseFloat(String(i.value).replace(",",".")));}
+function update(bag){const d=dimsOf(bag),ok=d.every(v=>v>0);bag.el.querySelector(".dim-sum b").textContent=ok?fmt(d[0]+d[1]+d[2])+"cm":"-";}
+addBag();
+$("addBag").onclick=addBag;
+
+function lockerFit(d){
+  const s=[...d].sort((a,b)=>a-b);
+  return LOCKERS.find(l=>{const t=[...l.d].sort((a,b)=>a-b);return s.every((v,i)=>v<=t[i]);})||null;
+}
+function judgeBag(d,ln){
+  const sum=Math.round((d[0]+d[1]+d[2])*10)/10,long=Math.max(...d);
+  let lv;// 0 OK, 1 특대(예약), 2 특대(동일본 예약없음), 3 불가
+  if(sum>250||long>200)lv=3;else if(sum>160)lv=ln.rule?1:2;else lv=0;
+  return {d,sum,lv,locker:lockerFit(d)};
+}
+const VERD={
+ 0:{key:"ok",short:"그대로 타도 OK",mark:"OK",accent:"#2F6BFF",pale:"#E7EEFF",head:"그냥 타도<br>괜찮아요.",cap:"예약 없이 갖고 탈 수 있어요"},
+ 1:{key:"res",short:"특대석 예약 필요",mark:"예약",accent:"#E08A00",pale:"#FFF3CF",head:"특대석을<br>예약하세요.",cap:"특대 수하물 좌석 · 추가 요금 없음"},
+ 2:{key:"east",short:"예약 없이 OK",mark:"OK",accent:"#2F6BFF",pale:"#E7EEFF",head:"예약 없이<br>탈 수 있어요.",cap:"이 노선은 특대석 예약 제도가 없어요"},
+ 3:{key:"no",short:"갖고 탈 수 없음",mark:"불가",accent:"#E0485C",pale:"#FFE8EC",head:"이 크기는<br>못 타요.",cap:"세 변 250cm·길이 2m 기준을 넘었어요"}
+};
+function gapText(sum){
+  if(sum<=160)return `160cm까지 ${fmt(Math.round((160-sum)*10)/10)}cm 남았어요`;
+  if(sum<=250)return `160cm보다 ${fmt(Math.round((sum-160)*10)/10)}cm 커요`;
+  return `250cm보다 ${fmt(Math.round((sum-250)*10)/10)}cm 커요`;
+}
+
+function judge(){
+  if(line===null)return "탈 신칸센 노선을 골라 주세요";
+  const ln=LINES[line],out=[];
+  for(let i=0;i<bags.length;i++){
+    const d=dimsOf(bags[i]);
+    if(!d.every(v=>v>0&&v<400))return `캐리어 ${i+1}의 인치를 고르거나 높이·폭·두께를 cm로 넣어 주세요`;
+    const r=judgeBag(d,ln);r.inch=bags[i].inch;out.push(r);
+  }
+  const worst=out.reduce((a,b)=>b.lv>a.lv?b:a);
+  const d=new Date();
+  res={ln,bags:out,worst,v:VERD[worst.lv],date:`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
+  return null;
+}
+function bagLabel(b,i){return (res.bags.length>1?`캐리어 ${i+1} · `:"")+(b.inch?b.inch+"인치":"직접 입력");}
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=judge();if(err){$("formError").textContent=err;return;}
+  const vv=res.v;
+  $("resHead").innerHTML=vv.head;
+  $("resSub").textContent=res.worst.lv===1?"예약 안 하고 타면 1,000엔을 내야 해요.":res.worst.lv===3?"택배로 보내는 방법을 찾아보세요.":gapText(res.worst.sum).replace("요","요.");
+  const rows=[];
+  res.bags.forEach((b,i)=>{
+    rows.push([bagLabel(b,i)+" 크기",`${b.d.map(fmt).join("×")}cm`]);
+    rows.push(["세 변 합",`${fmt(b.sum)}cm · ${VERD[b.lv].short}`]);
+    rows.push(["코인로커",b.locker?`${b.locker.name} (${b.locker.price} 정도)`:"도큐 기준 칸엔 안 들어가요"]);
+  });
+  $("detailRows").innerHTML=rows.map(r=>`<div class="detail-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  const notes={0:"160cm 이하라서 노선과 상관없이 예약이 필요 없어요.",
+    1:"스마트EX·e5489·역에서 지정석을 살 때 「특대 수하물 스페이스 붙은 좌석」을 고르세요. 일반 지정석과 값이 같아요. 탑승 1개월 전 오전 10시부터 팔아요.",
+    2:"도호쿠·호쿠리쿠 등은 예약 없이 짐칸을 써요. 붐빌 때는 짐칸이 차 있을 수 있어요. 도카이도·산요로 갈아타면 그 구간은 예약이 필요해요.",
+    3:"세 변 합 250cm, 길이 2m, 무게 30kg 중 하나라도 넘으면 신칸센에 갖고 탈 수 없어요."};
+  $("detailNote").textContent=notes[res.worst.lv]+" 코인로커는 도쿄 도큐선 역 크기 기준이라 역마다 달라요.";
+  $("saveMsg").textContent="";
+  $("inputPage").hidden=true;$("resultPage").hidden=false;window.scrollTo(0,0);
+  await makeCard();
+});
+function back(){$("resultPage").hidden=true;$("inputPage").hidden=false;window.scrollTo(0,0);}
+$("againBtn").onclick=back;$("brandBack").onclick=back;
+
+// ---------- 판정서 이미지 (1080×1920) ----------
+const BH='"Black Han Sans", sans-serif',GD='"Gowun Dodum", sans-serif',AR='Arial, sans-serif';
+function spaced(x,text,cx,y,gap){const ch=[...text];const w=ch.reduce((a,c)=>a+x.measureText(c).width,0)+gap*(ch.length-1);let p=cx-w/2;const al=x.textAlign;x.textAlign="left";ch.forEach(c=>{x.fillText(c,p,y);p+=x.measureText(c).width+gap;});x.textAlign=al;}
+function star(x,cx,cy,r,color){x.save();x.fillStyle=color;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rr=i%2?r*.28:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fill();x.restore();}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function fitFont(x,text,maxW,size,fam,weight){let s=size;x.font=`${weight||""} ${s}px ${fam}`;while(x.measureText(text).width>maxW&&s>20){s-=2;x.font=`${weight||""} ${s}px ${fam}`;}return s;}
+
+function drawCard(){
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d"),vv=res.v,INK="#252321",GREY="#8A837B",BLUE="#2F6BFF";
+  x.fillStyle="#FFFDF7";x.fillRect(0,0,W,H);
+  star(x,120,120,30,"#FFCF4A");star(x,960,104,24,"#7357FF");star(x,1000,160,11,"#FF5F73");
+  // 승차권 몸통
+  const TX=80,TY=190,TW=W-160,TH=1520,PERF=TY+520,L=TX+60,R=TX+TW-60;
+  x.save();x.shadowColor="rgba(40,60,120,.16)";x.shadowBlur=40;x.shadowOffsetY=16;
+  rr(x,TX,TY,TW,TH,36);x.fillStyle="#FFFFFF";x.fill();x.restore();
+  // 머리 띠
+  x.save();rr(x,TX,TY,TW,TH,36);x.clip();
+  x.fillStyle=BLUE;x.fillRect(TX,TY,TW,190);
+  x.fillStyle="rgba(255,255,255,.14)";for(let i=0;i<3;i++)x.fillRect(TX,TY+168+i*7,TW,3);
+  x.restore();
+  x.textBaseline="alphabetic";x.textAlign="left";
+  x.fillStyle="rgba(255,255,255,.85)";x.font=`bold 22px ${AR}`;let p=L;[..."LUGGAGE TICKET"].forEach(ch=>{x.fillText(ch,p,TY+66);p+=x.measureText(ch).width+6;});
+  x.fillStyle="#fff";x.font=`76px ${BH}`;x.fillText("캐리어 승차 판정서",L,TY+150);
+  // 노선·날짜
+  x.fillStyle=GREY;x.font=`26px ${GD}`;x.fillText("노선",L,TY+262);x.textAlign="right";x.fillText(res.date,R,TY+262);
+  x.textAlign="left";x.fillStyle=INK;fitFont(x,res.ln.name,R-L,50,GD,"bold");x.fillText(res.ln.name,L,TY+326);
+  // 캐리어 목록
+  let y=TY+400;
+  res.bags.forEach((b,i)=>{
+    x.fillStyle=GREY;x.font=`26px ${GD}`;x.fillText(bagLabel(b,i),L,y);
+    x.fillStyle=INK;x.font=`bold 34px ${GD}`;x.textAlign="right";x.fillText(`${b.d.map(fmt).join(" × ")} cm`,R,y);x.textAlign="left";
+    y+=56;
+  });
+  // 절취선
+  x.fillStyle="#FFFDF7";x.beginPath();x.arc(TX,PERF,30,0,Math.PI*2);x.fill();x.beginPath();x.arc(TX+TW,PERF,30,0,Math.PI*2);x.fill();
+  x.strokeStyle="#D9D2C6";x.lineWidth=3;x.setLineDash([14,12]);x.beginPath();x.moveTo(TX+50,PERF);x.lineTo(TX+TW-50,PERF);x.stroke();x.setLineDash([]);
+  // 판정
+  const VB=PERF+60,VH=230;
+  x.fillStyle=vv.pale;rr(x,L,VB,R-L,VH,24);x.fill();x.strokeStyle=vv.accent;x.lineWidth=3;rr(x,L+1.5,VB+1.5,R-L-3,VH-3,23);x.stroke();
+  x.textAlign="center";x.fillStyle=vv.accent;x.font=`bold 24px ${AR}`;spaced(x,"판 정",540,VB+56,14);
+  x.fillStyle=INK;fitFont(x,vv.short,R-L-60,96,BH);x.fillText(vv.short,540,VB+152);
+  x.fillStyle="#6b6660";x.font=`28px ${GD}`;x.fillText(vv.cap,540,VB+202);
+  // 도장
+  x.save();x.translate(R-40,VB-6);x.rotate(-12*Math.PI/180);
+  x.fillStyle="rgba(255,253,248,.8)";x.beginPath();x.arc(0,0,72,0,Math.PI*2);x.fill();
+  x.strokeStyle="#FF5F73";x.lineWidth=5;x.beginPath();x.arc(0,0,72,0,Math.PI*2);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(0,0,61,0,Math.PI*2);x.stroke();
+  x.fillStyle="#FF5F73";x.font=`18px ${GD}`;x.fillText("픽툴 검사",0,-18);x.font=`44px ${BH}`;x.fillText(vv.mark,0,32);x.restore();
+  // 세 변 합 큰 숫자
+  const W0=res.worst;y=VB+VH+90;
+  x.textAlign="left";x.fillStyle=GREY;x.font=`26px ${GD}`;x.fillText(res.bags.length>1?"세 변 합 (더 큰 캐리어)":"세 변 합",L,y);
+  x.fillStyle=INK;x.font=`150px ${BH}`;const num=fmt(W0.sum);x.fillText(num,L,y+150);
+  const nw=x.measureText(num).width;x.font=`46px ${BH}`;x.fillText("cm",L+nw+14,y+150);
+  x.textAlign="right";x.fillStyle=vv.accent;x.font=`bold 32px ${GD}`;x.fillText(gapText(W0.sum),R,y+146);
+  // 게이지 0~260
+  const GY=y+200,GW=R-L,MAX=260,px=v=>L+Math.min(v,MAX)/MAX*GW;
+  x.fillStyle="#EEE8DD";rr(x,L,GY,GW,26,13);x.fill();
+  res.bags.forEach(b=>{x.fillStyle=VERD[b.lv].accent;x.globalAlpha=b===W0?1:.45;rr(x,L,GY,Math.max(26,px(b.sum)-L),26,13);x.fill();});
+  x.globalAlpha=1;
+  [[160,"160"],[250,"250"]].forEach(([v,t])=>{x.fillStyle=INK;x.fillRect(px(v)-2,GY-14,4,54);x.font=`bold 24px ${AR}`;x.textAlign="center";x.fillText(t,px(v),GY+76);});
+  x.fillStyle=GREY;x.font=`22px ${GD}`;x.textAlign="left";x.fillText("0",L,GY+76);
+  // 코인로커
+  const LB=GY+120,LH=res.bags.length>1?190:150;
+  x.fillStyle="#EEE9FF";rr(x,L,LB,R-L,LH,22);x.fill();
+  x.fillStyle="#7357FF";x.font=`bold 26px ${GD}`;x.textAlign="left";x.fillText("코인로커",L+34,LB+52);
+  x.fillStyle=GREY;x.font=`22px ${GD}`;x.textAlign="right";x.fillText("도쿄 도큐선 역 기준",R-34,LB+52);
+  x.textAlign="left";
+  if(res.bags.length===1){const b=res.bags[0];x.fillStyle=INK;x.font=`bold 40px ${GD}`;
+    x.fillText(b.locker?`${b.locker.name}에 들어가요 · ${b.locker.price} 정도`:"일반 코인로커엔 안 들어가요",L+34,LB+112);}
+  else res.bags.forEach((b,i)=>{x.fillStyle=INK;x.font=`bold 32px ${GD}`;
+    x.fillText(`캐리어 ${i+1} · `+(b.locker?`${b.locker.name} (${b.locker.price} 정도)`:"안 들어가요"),L+34,LB+104+i*50);});
+  // 한 줄 팁
+  const tips={0:"160cm 이하는 예약 없이 탈 수 있어요",1:"예약 없이 타면 1,000엔 · 정해진 곳에 둬야 해요",2:"도카이도·산요로 갈아타면 그 구간은 예약 필요",3:"택배로 보내는 방법을 찾아보세요"};
+  x.textAlign="center";x.fillStyle="#6b6660";fitFont(x,tips[W0.lv],R-L,30,GD);x.fillText(tips[W0.lv],540,TY+TH-48);
+  // 워터마크
+  x.fillStyle="#E3DDD3";x.fillRect(96,1790,W-192,3);
+  x.textAlign="left";x.fillStyle=INK;x.font=`bold 32px ${AR}`;x.fillText("PickTool",96,1846);
+  x.textAlign="right";x.fillStyle=GREY;x.font=`26px ${AR}`;x.fillText("#12 · tools.irukabloom.com",W-96,1844);
+  return c;
+}
+async function makeCard(){
+  const txt="캐리어승차판정서노선세변합더큰코인로커도쿄도큐선역기준에들어가요정도일반엔안캐리어직접입력인치판정픽툴검사cm0123456789.×· "+Object.values(VERD).map(v=>v.short+v.cap+v.mark).join("")+res.ln.name+"160까지남았어요보다커요예약없이탈수있어요1,000엔정해진곳에둬야해요갈아타면그구간은필요택배수하물배송를찾아보세요";
+  try{await Promise.all([document.fonts.load(`400 96px "Black Han Sans"`,txt),document.fonts.load(`400 34px "Gowun Dodum"`,txt)]);}catch(e){}
+  const c=drawCard();
+  lastBlob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(cardUrl)URL.revokeObjectURL(cardUrl);
+  cardUrl=URL.createObjectURL(lastBlob);$("cardImg").src=cardUrl;
+  shareFile=null;$("shareImgBtn").hidden=true;
+  if(navigator.canShare){const f=new File([lastBlob],fileName(),{type:"image/png"});try{if(navigator.canShare({files:[f]})){shareFile=f;$("shareImgBtn").hidden=false;}}catch(e){}}
+}
+function fileName(){return `신칸센캐리어-${res.v.short.replace(/\s/g,"")}.png`;}
+$("saveBtn").onclick=()=>{
+  if(!lastBlob)return;
+  try{const u=URL.createObjectURL(lastBlob),a=document.createElement("a");a.href=u;a.download=fileName();
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+    $("saveMsg").textContent="저장했어요. 안 보이면 이미지를 길게 눌러 저장하세요";
+  }catch(e){$("saveMsg").textContent="저장이 안 되면 이미지를 길게 눌러 저장하세요";}
+};
+$("shareImgBtn").onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile],title:"캐리어 승차 판정서"});}catch(e){}};
+})();
+</script>
+
+<!-- 블로그 글 안에 끼워 넣을 때(?embed=1): 높이를 글에 알려 줌 -->
+<style>.is-embed footer.site{display:none}</style>
+<script>(function(){if(!/[?&]embed=1/.test(location.search)||window.parent===window)return;document.documentElement.classList.add("is-embed");function s(){parent.postMessage({type:"iruka-tool-height",height:Math.ceil(document.documentElement.scrollHeight)},"*")}addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,300)})();</script>
+</body>
+</html>
