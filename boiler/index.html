@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 직접 열면 블로그 글로 넘김(blog-redirect). ?embed=1 로 블로그 안에 끼워 넣었을 때만 웹툴이 보임 -->
+<script>if(!/[?&]embed=1(&|#|$)/.test(location.search))location.replace("https://haeminlog.com/webtool-15-boiler/");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보일러 끌까 말까 판결 | 외출할 때 보일러 끄기 vs 외출모드 vs 온도 낮추기</title>
+<meta name="description" content="외출할 때 보일러 끌까, 외출모드로 둘까? 집 종류, 개별난방·지역난방, 비우는 시간, 바깥 최저기온을 고르면 끄기 / 2도 낮추기 / 외출 모드 / 예약 난방 판결과 수도 틀기·세탁기 안내를 카드로 만들어 줘요.">
+<link rel="canonical" href="https://haeminlog.com/webtool-15-boiler/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보일러 끌까 말까 판결">
+<meta property="og:description" content="나가기 전에 10초, 보일러 끌까 말까 판결 받고 가세요">
+<meta property="og:url" content="https://haeminlog.com/webtool-15-boiler/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF7;--ink:#252321;--accent:#7357FF;--heat:#FF7A2F;--heat-pale:#FFF0E4;--cold:#3D8BFF;--cold-pale:#E8F1FF;--line:rgba(37,35,33,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{min-width:0;overflow-x:hidden;min-height:100vh;color:var(--ink);font-family:'Gowun Dodum',sans-serif;font-synthesis:none;
+  background:radial-gradient(circle at 85% 0%,rgba(255,122,47,.09),transparent 22rem),var(--paper)}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+.app-shell{position:relative;width:100%;max-width:520px;margin:0 auto;padding:20px 20px 42px;overflow:hidden}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:-.02em;background:none;border:0;padding:0}
+.brand-mark{display:grid;width:28px;height:28px;place-items:center;border-radius:9px;color:#fff;background:var(--accent);font-family:'Black Han Sans',sans-serif;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.step-pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:rgba(255,255,255,.6);color:#756f68;font-size:11px}
+.step-pill b{color:var(--heat);font-family:Arial,sans-serif}
+
+.hero{position:relative;z-index:1;padding:54px 4px 26px}
+.eyebrow{color:var(--heat);font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em}
+.hero h1,.result-intro h1{margin:7px 0 8px;font-family:'Black Han Sans',sans-serif;font-size:clamp(44px,13vw,64px);font-weight:400;line-height:1;letter-spacing:-.055em}
+.hero>p:last-child{color:#6b6660;font-size:15px;letter-spacing:-.035em}
+.spark{position:absolute;color:#FFCF4A;font-family:Arial,sans-serif;line-height:1;pointer-events:none}
+.spark.s1{top:40px;right:18px;font-size:44px;color:var(--heat)}
+.spark.s2{top:92px;right:76px;font-size:22px}
+.spark.s3{top:118px;right:8px;font-size:16px;color:var(--cold)}
+
+/* 이런 결과가 나와요 */
+.preview{position:relative;z-index:1;margin:0 0 22px;border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;background:var(--heat-pale)}
+.preview-label{display:flex;align-items:center;gap:6px;margin-bottom:12px;color:#D85E16;font-size:12px;font-weight:700}
+.mini{width:210px;margin:0 auto;padding:14px 14px 12px;border-radius:20px;background:#FFFDF8;border:1px solid #ead9c8;box-shadow:0 10px 22px rgba(140,70,20,.14);transform:rotate(-2deg);text-align:center}
+.mini-t{font-family:'Black Han Sans',sans-serif;font-size:14px;letter-spacing:.03em}
+.mini-c{color:#8a837b;font-size:9px;margin-bottom:8px}
+.mini-dev{border-radius:16px;background:#2B2926;padding:9px}
+.mini-scr{border-radius:10px;background:linear-gradient(#FFE3CC,#FFD2AE);padding:8px 6px 7px}
+.mini-scr small{display:block;font-size:8px;color:#9A4A15}
+.mini-scr b{display:block;font-family:'Black Han Sans',sans-serif;font-size:25px;font-weight:400;color:#2B2926;line-height:1.15}
+.mini-scr i{display:block;font-style:normal;font-size:9px;color:#9A4A15}
+.mini-btns{display:flex;gap:5px;margin-top:7px}
+.mini-btns span{flex:1;border-radius:6px;background:#45413C;color:#cfc8bf;font-size:7.5px;padding:3px 0}
+.mini-btns span.on{background:var(--heat);color:#fff}
+.mini-chk{display:flex;gap:5px;margin-top:8px;font-size:8.5px}
+.mini-chk span{flex:1;border-radius:6px;background:var(--cold-pale);color:#1F5FC9;padding:4px 0}
+
+.verdict-form{position:relative;z-index:2;border:1px solid var(--line);border-radius:20px;padding:22px 16px 18px;background:rgba(255,255,255,.75);box-shadow:0 18px 45px rgba(76,61,35,.07)}
+.form-section+.form-section{margin-top:26px}
+.field-label{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.field-label span{display:grid;width:25px;height:25px;flex:none;place-items:center;border-radius:8px;color:#D85E16;background:var(--heat-pale);font-family:Arial,sans-serif;font-size:9px;font-weight:800}
+.field-label strong{font-size:14px;letter-spacing:-.04em}
+.field-label em{color:#9a938a;font-size:12px;font-style:normal}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:1.5px solid #ded9d0;border-radius:15px;padding:9px 13px;background:#fffdfa;text-align:left;transition:160ms ease}
+.opt b{font-size:14.5px;letter-spacing:-.03em}
+.opt small{color:#8a837b;font-size:11px}
+.opt.full{grid-column:1/-1}
+.opt.active{border-color:var(--heat);background:var(--heat-pale);box-shadow:inset 0 0 0 1px var(--heat)}
+.opt.active b{color:#D85E16}
+#q-temp .opt.active{border-color:var(--cold);background:var(--cold-pale);box-shadow:inset 0 0 0 1px var(--cold)}
+#q-temp .opt.active b{color:#1F5FC9}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #ded9d0;border-radius:15px;padding:6px;background:#fffdfa}
+.stepper button{width:56px;height:48px;border:0;border-radius:11px;background:var(--heat-pale);color:#D85E16;font-size:26px;font-weight:700}
+.stepper output{font-family:'Black Han Sans',sans-serif;font-size:32px}
+.primary-button,.secondary-button{display:flex;width:100%;height:58px;align-items:center;justify-content:center;gap:10px;border-radius:16px;font-size:15px;font-weight:700;text-decoration:none}
+.primary-button{border:2px solid var(--ink);color:#fff;background:var(--heat);box-shadow:0 5px 0 var(--ink)}
+.primary-button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.secondary-button{border:1.5px solid #cec7bd;color:#504b45;background:#fff}
+.primary-button svg,.secondary-button svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.form-error{min-height:18px;margin:22px 0 10px;color:#e0485c;font-size:12px;text-align:center}
+.disclaimer{margin-top:15px;color:#999188;text-align:center;font-size:11px}
+
+/* 결과 */
+.result-intro{padding:40px 0 20px}
+.result-intro h1{font-size:48px}
+.result-intro>p:last-child{margin-top:10px;color:#787169;font-size:14px}
+.verdict-img{display:block;width:100%;height:auto;aspect-ratio:9/16;border:1px solid #d5cec2;border-radius:16px;background:#fffdf8;box-shadow:0 22px 45px rgba(55,47,34,.16)}
+.card-tip{margin:10px 0 18px;color:#938b82;font-size:11px;text-align:center}
+.box{margin:18px 0;border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;background:rgba(255,255,255,.7)}
+.box h2{margin-bottom:10px;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #ddd6cb;font-size:13px}
+.row:first-of-type{border-top:0}
+.row span:first-child{color:#6b6660;white-space:nowrap}
+.row b{text-align:right}
+.box ul{margin:0 0 6px 18px;font-size:13.5px;line-height:1.65;color:#3d3a36}
+.box .note{margin-top:8px;color:#8a837b;font-size:12px}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.result-actions .wide{grid-column:1/-1}
+.save-msg{min-height:18px;margin-top:10px;color:#756f68;font-size:12px;text-align:center}
+
+/* 설명 글 */
+.info{max-width:520px;margin:0 auto;padding:30px 20px 10px;line-height:1.75;font-size:15px}
+.info h2{margin:30px 0 10px;font-family:'Black Han Sans',sans-serif;font-size:22px;font-weight:400;letter-spacing:-.02em}
+.info h3{margin:18px 0 4px;font-size:15px}
+.info p{margin-bottom:10px;color:#3d3a36}
+.info ul{margin:0 0 10px 20px;color:#3d3a36}
+.info a{color:var(--accent)}
+.info .ref{color:#8a837b;font-size:13px}
+.t{width:100%;margin:6px 0 12px;border-collapse:collapse;font-size:13px;line-height:1.5}
+.t th,.t td{padding:7px 6px;border-bottom:1px solid #e3ddd3;text-align:left;vertical-align:top}
+.t th{background:var(--heat-pale);font-weight:700}
+footer.site{padding:24px 20px 40px;text-align:center}
+footer.site a{color:var(--accent);font-size:14px}
+
+@media (max-width:370px){
+  .app-shell{padding-inline:14px}
+  .hero h1{font-size:42px}
+  .verdict-form{padding-inline:12px}
+  .opt{padding-inline:10px}
+  .opt b{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<main class="app-shell" id="app">
+  <section id="inputPage">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">P</span><strong>PickTool</strong></div>
+      <span class="step-pill"><b>#15</b> · 보일러 판결</span>
+    </div>
+    <header class="hero">
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+      <p class="eyebrow">THE BOILER COURT</p>
+      <h1>보일러<br>끌까 말까?</h1>
+      <p>나가기 전에 10초, 보일러 판결 받고 가세요</p>
+    </header>
+
+    <div class="preview" aria-label="결과 예시">
+      <p class="preview-label">✦ 이런 결과가 나와요</p>
+      <div class="mini" aria-hidden="true">
+        <p class="mini-t">보일러 판결</p>
+        <p class="mini-c">아파트 · 개별난방 · 2~3일 · -8도</p>
+        <div class="mini-dev">
+          <div class="mini-scr"><small>판결</small><b>외출 모드</b><i>전원 플러그는 꽂아 두기</i></div>
+          <div class="mini-btns"><span>끄기</span><span>온도</span><span class="on">외출</span><span>예약</span></div>
+        </div>
+        <div class="mini-chk"><span>수도 보온만</span><span>세탁기 호스 물 빼기</span></div>
+      </div>
+    </div>
+
+    <form class="verdict-form" id="form" novalidate>
+      <section class="form-section">
+        <div class="field-label"><span>01</span><strong>어떤 집이에요?</strong></div>
+        <div class="options" id="q-house"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>02</span><strong>난방은 어떻게 해요?</strong></div>
+        <div class="options" id="q-heat"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>03</span><strong>얼마나 비워요?</strong></div>
+        <div class="options" id="q-dur"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>04</span><strong>바깥 최저기온은?</strong><em>날씨 앱의 최저기온</em></div>
+        <div class="options" id="q-temp"></div>
+      </section>
+      <section class="form-section">
+        <div class="field-label"><span>05</span><strong>평소 설정 온도</strong><em>모르면 그대로</em></div>
+        <div class="stepper"><button type="button" id="tDown" aria-label="1도 낮추기">−</button><output id="tOut">22°</output><button type="button" id="tUp" aria-label="1도 올리기">+</button></div>
+      </section>
+      <p class="form-error" id="formError"></p>
+      <button class="primary-button" type="submit">판결 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+      <p class="disclaimer">참고용 판결이에요. 고른 내용은 이 휴대폰 안에서만 계산돼요.</p>
+    </form>
+  </section>
+
+  <section id="resultPage" hidden>
+    <div class="topbar">
+      <button class="brand" type="button" id="brandBack" aria-label="입력 화면으로 돌아가기"><span class="brand-mark">P</span><strong>PickTool</strong></button>
+      <span class="step-pill"><b>#15</b> · 판결 완료</span>
+    </div>
+    <div class="result-intro">
+      <p class="eyebrow">CASE CLOSED</p>
+      <h1 id="resHead">판결이<br>나왔습니다.</h1>
+      <p id="resSub"></p>
+    </div>
+    <img class="verdict-img" id="cardImg" alt="보일러 판결 카드">
+    <p class="card-tip">이미지를 길게 눌러도 저장돼요 · 1080×1920</p>
+    <div class="result-actions">
+      <button class="primary-button" id="saveBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg> 판결 저장</button>
+      <button class="secondary-button" id="againBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4m0 0h5M4 4l4 4a7 7 0 1 1-1 8"/></svg> 다시 하기</button>
+      <button class="secondary-button wide" id="shareImgBtn" type="button" hidden>인스타·카톡으로 공유하기</button>
+    </div>
+    <p class="save-msg" id="saveMsg"></p>
+    <div class="box">
+      <h2>나가기 전에 할 일</h2>
+      <ul id="todo"></ul>
+    </div>
+    <div class="box">
+      <h2>이렇게 판결했어요</h2>
+      <div id="calcRows"></div>
+      <p class="note">참고용이에요. 외출 모드가 몇 도를 지키는지는 보일러 모델마다 달라요. 설명서를 한 번 확인해 보세요.</p>
+    </div>
+  </section>
+</main>
+
+<article class="info">
+  <h2>보일러 끌까 말까, 이렇게 판결해요</h2>
+  <p>판결은 네 가지예요. 끄기, 2도 낮추기, 외출 모드, 예약 난방. 난방 방식과 비우는 시간으로 먼저 정하고, 집 종류(외풍)와 바깥 최저기온으로 고쳐요.</p>
+  <table class="t">
+    <thead><tr><th>비우는 시간</th><th>개별 가스보일러</th><th>지역·중앙난방</th></tr></thead>
+    <tbody>
+      <tr><td>3시간 안</td><td>2도 낮추기 (영상이면 꺼도 됨)</td><td>2도 낮추기</td></tr>
+      <tr><td>반나절 4~12시간</td><td>아파트는 외출 모드, 원룸·빌라·주택은 예약 난방</td><td>2도 낮추기</td></tr>
+      <tr><td>하루</td><td>외출 모드</td><td>2도 낮추기</td></tr>
+      <tr><td>2~3일</td><td>외출 모드</td><td>외출 모드</td></tr>
+      <tr><td>4일 이상</td><td>외출 모드</td><td>외출 모드</td></tr>
+    </tbody>
+  </table>
+  <p>보일러를 완전히 끄면 집이 식었다가 돌아와서 다시 데울 때 가스가 더 들어요. 경동나비엔은 23도로 쓰던 집을 꺼 두면 10도대까지 떨어진다고 설명했어요. 그래서 「끄기」는 바깥이 영상이고 3시간 안에 돌아올 때만 나와요. 그때도 전원 플러그는 꽂아 둬야 해요.</p>
+  <p>한국에너지공단은 잠깐 나갈 때는 평소보다 1~2도 낮추고, 하루 안쪽 외출이면 외출 기능을 쓰라고 안내해요. 설정 온도를 1도 낮추면 난방 에너지가 약 7% 줄어요.</p>
+  <p>지역난방은 다르게 봐요. 한국지역난방공사는 3일 넘게 비울 때 외출 모드를 쓰고, 그보다 짧으면 평소보다 1~2도 낮춰 두라고 해요. 그리고 어떤 경우에도 조절기 전원을 끄지 말라고 해요. 전원이 꺼지면 동파를 막으려고 밸브가 열려서 오히려 더 써요.</p>
+
+  <h2>수도는 몇 도부터 틀어 놔야 하나요</h2>
+  <p>서울시 수도계량기 동파 예보 기준이에요.</p>
+  <table class="t">
+    <thead><tr><th>단계</th><th>하루 최저기온</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>관심</td><td>-5도보다 높음</td><td>계량기함에 헌 옷·보온재 채우기</td></tr>
+      <tr><td>주의</td><td>-5 ~ -10도</td><td>보온 상태 다시 확인</td></tr>
+      <tr><td>경계</td><td>-10 ~ -15도가 이틀 넘게</td><td>오래 집을 비우면 수도꼭지 조금 틀기</td></tr>
+      <tr><td>심각</td><td>-15도 아래가 이틀 넘게</td><td>잠깐 나갈 때와 밤에도 조금 틀기</td></tr>
+    </tbody>
+  </table>
+  <p>틀어 두는 양은 종이컵 하나가 33초에 차는 정도예요. 서울시 계산으로 10시간 틀어도 수도요금은 300원이 안 돼요. 개별난방 집은 온수 쪽으로 틀면 보일러가 돌 수 있어서 냉수 쪽으로 트는 게 좋아요.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <h3>외출 모드랑 끄기는 뭐가 달라요?</h3>
+  <p>외출 모드는 보일러를 아주 약하게 돌려서 집이 얼지 않을 정도로만 지켜요. 끄면 그것도 안 해요. 외출 모드가 몇 도를 지키는지, 얼마나 자주 도는지는 제품마다 달라서 설명서를 보는 게 정확해요.</p>
+  <h3>예약 난방은 어떻게 맞춰요?</h3>
+  <p>예약 버튼으로 몇 시간마다 한 번씩 돌게 맞추는 기능이에요. 4시간마다 15분 정도로 많이 써요. 외풍이 있는 집은 실내 온도 기준으로 두면 온도가 잘 안 올라서 보일러가 계속 도는 일이 있어서 시간 예약이 나아요.</p>
+  <h3>며칠 여행 갈 때 가스 밸브 잠가도 돼요?</h3>
+  <p>겨울에는 잠그지 마세요. 전원 플러그를 뽑거나 가스 중간밸브·분배기 밸브를 잠그면 보일러의 동파 방지 기능이 멈춰요. 한 달 넘게 비우는 경우처럼 물을 빼야 할 때는 제조사 서비스센터에 물어보세요.</p>
+  <h3>세탁기는 몇 도부터 쓰면 안 돼요?</h3>
+  <p>제조사가 정해 둔 온도 숫자는 없어요. LG전자는 세탁기 주변이 오래 영하로 내려가면 얼 수 있다고 안내해요. 영하 날씨에 집을 비우거나 베란다에 세탁기가 있으면, 쓴 뒤 수도꼭지를 잠그고 급수 호스와 배수 호스의 물을 빼 두세요.</p>
+  <h3>입력한 내용이 어딘가에 저장되나요?</h3>
+  <p>아니요. 판결과 카드 이미지는 모두 지금 보고 있는 휴대폰 안에서 만들어져요.</p>
+
+  <h2>판결 기준은 어디서 왔나요</h2>
+  <ul>
+    <li>한국에너지공단·한국지역난방공사·경동나비엔·린나이 안내: <a href="https://www.segye.com/newsView/20251201501679" target="_blank" rel="noopener">세계일보 2025년 12월 1일 기사</a></li>
+    <li>지역난방은 외출 모드보다 1~2도 낮추기, 반복 예약 예시: <a href="https://www.segye.com/newsView/20230127500266" target="_blank" rel="noopener">세계일보 2023년 1월 27일 기사</a></li>
+    <li>동파 예보 단계와 수돗물 양: <a href="https://mediahub.seoul.go.kr/archives/2013156" target="_blank" rel="noopener">서울시 2025년 1월 8일 안내</a></li>
+    <li>세탁기 동결 예방: <a href="https://www.lge.co.kr/support/solutions-20154910860607" target="_blank" rel="noopener">LG전자 고객지원</a></li>
+  </ul>
+  <p class="ref">참고용 판결이에요. 보일러 모델과 집 상태에 따라 달라요. 2026년 12월 기준.</p>
+</article>
+<footer class="site"><a href="../">다른 웹툴 보기</a></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const HOUSE=[
+ {label:"원룸·오피스텔",short:"원룸",drafty:true},
+ {label:"빌라·다세대",short:"빌라",drafty:true},
+ {label:"아파트",short:"아파트",drafty:false},
+ {label:"단독주택",short:"주택",drafty:true}
+];
+const HEAT=[
+ {label:"개별 가스보일러",sub:"집에 보일러가 있음",short:"개별난방",district:false},
+ {label:"지역·중앙난방",sub:"관리비에 난방비 포함",short:"지역난방",district:true}
+];
+const DUR=[
+ {label:"3시간 안",sub:"장보기·운동",short:"3시간"},
+ {label:"반나절",sub:"4~12시간, 출근",short:"반나절"},
+ {label:"하루",sub:"1박",short:"하루"},
+ {label:"2~3일",sub:"주말 여행",short:"2~3일"},
+ {label:"4일 이상",sub:"명절·긴 여행",short:"4일+",full:true}
+];
+const TEMP=[
+ {label:"영상",sub:"0도 위",short:"영상"},
+ {label:"0 ~ -5도",short:"0~-5도"},
+ {label:"-5 ~ -10도",short:"-5~-10도"},
+ {label:"-10 ~ -15도",short:"-10~-15도"},
+ {label:"-15도 아래",sub:"한파 특보",short:"-15도 아래",full:true}
+];
+const pick={house:null,heat:null,dur:null,temp:null};
+let setT=22,res=null,lastBlob=null,cardUrl=null,shareFile=null;
+
+function chips(box,list,key){
+  box.innerHTML="";
+  list.forEach((o,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="opt"+(o.full?" full":"");b.setAttribute("aria-pressed","false");
+    b.innerHTML=`<b>${o.label}</b>${o.sub?`<small>${o.sub}</small>`:""}`;
+    b.onclick=()=>{[...box.children].forEach(c=>{c.classList.remove("active");c.setAttribute("aria-pressed","false")});
+      b.classList.add("active");b.setAttribute("aria-pressed","true");pick[key]=i;$("formError").textContent="";};
+    box.appendChild(b);
+  });
+}
+chips($("q-house"),HOUSE,"house");chips($("q-heat"),HEAT,"heat");chips($("q-dur"),DUR,"dur");chips($("q-temp"),TEMP,"temp");
+function showT(){$("tOut").textContent=setT+"°";}
+$("tDown").onclick=()=>{if(setT>16)setT--;showT();};
+$("tUp").onclick=()=>{if(setT<28)setT++;showT();};
+
+const V={
+ off:{key:"off",label:"끄기",big:"꺼도 돼요",btn:0,head:"꺼도<br>괜찮아요.",sub:"영상 날씨에 금방 오면 집이 많이 안 식어요."},
+ down:{key:"down",label:"2도 낮추기",big:"2도 낮추기",btn:1,head:"2도만<br>낮추세요.",sub:"끄지 말고 온도만 낮추는 게 가스가 덜 들어요."},
+ away:{key:"away",label:"외출 모드",big:"외출 모드",btn:2,head:"외출 모드로<br>두세요.",sub:"집이 얼지 않을 만큼만 돌게 두면 돼요."},
+ rsv:{key:"rsv",label:"예약 난방",big:"예약 난방",btn:3,head:"예약으로<br>돌리세요.",sub:"몇 시간마다 잠깐씩 돌게 맞추면 바닥이 덜 식어요."}
+};
+
+function judge(){
+  if(pick.house===null)return "집 종류를 골라 주세요";
+  if(pick.heat===null)return "난방 방식을 골라 주세요";
+  if(pick.dur===null)return "얼마나 비우는지 골라 주세요";
+  if(pick.temp===null)return "바깥 최저기온을 골라 주세요";
+  const h=HOUSE[pick.house],ht=HEAT[pick.heat],d=pick.dur,t=pick.temp;
+  let v,screen,reasons=[],power;
+  const down2=Math.max(10,setT-2);
+  if(ht.district){
+    power="조절기 전원은 끄지 말 것";
+    if(d<=2){v=V.down;screen=`${setT}° → ${down2}°`;
+      reasons=["지역난방은 외출 모드보다 평소보다 1~2도 낮춰 두는 쪽이 낫다.","전원을 끄면 동파 방지로 밸브가 열려서 오히려 더 쓴다."];}
+    else{v=V.away;screen="동파만 막기";
+      reasons=["3일 안팎으로 비우면 외출 모드를 쓴다(한국지역난방공사).","전원을 끄면 동파 방지로 밸브가 열려서 오히려 더 쓴다."];}
+  }else{
+    power="전원 플러그·가스 밸브는 그대로";
+    if(d===0&&t===0){v=V.off;screen="난방만 OFF";power="전원 플러그는 꽂아 둘 것";
+      reasons=["바깥이 영상이고 3시간 안에 오면 집이 많이 식지 않는다.","그래도 전원 플러그는 뽑지 말 것. 동파 방지 기능이 멈춘다."];}
+    else if(d===0){v=V.down;screen=`${setT}° → ${down2}°`;
+      reasons=["완전히 끄면 23도 집이 10도대까지 식어 다시 데울 때 더 든다(경동나비엔).","1도 낮출 때마다 난방 에너지가 약 7% 준다(한국에너지공단)."];}
+    else if(d===1&&h.drafty){v=V.rsv;screen=t>=3?"3시간마다 20분":"4시간마다 15분";
+      reasons=[`외풍 있는 ${h.short}은 실내 온도 기준으로 두면 보일러가 계속 돌 수 있다.`,"시간 예약으로 잠깐씩 돌려 바닥이 식지 않게 둔다."];}
+    else{v=V.away;screen="동파만 막기";
+      reasons=d===1?["단열 좋은 아파트는 외출 모드로 둬도 금방 식지 않는다(한국에너지공단).","완전히 끄면 다시 데울 때 가스가 더 든다."]
+                   :["하루 넘게 비울 때는 외출 모드로 동파만 막는다(한국에너지공단).","전원 플러그, 분배기 밸브, 가스 중간밸브는 그대로 둘 것."];}
+  }
+  // 수도
+  let water,waterShort;
+  if(t===4){water="수도꼭지 조금 틀어 두기 (종이컵 33초에 한 컵, 잠깐 나갈 때도)";waterShort="수도 조금 틀기";}
+  else if(t===3&&d>=2){water="수도꼭지 조금 틀어 두기 (종이컵 33초에 한 컵, 10시간에 300원 안 됨)";waterShort="수도 조금 틀기";}
+  else if(t===3){water="-10도 아래가 이틀 넘게 가면 수도 조금 틀기. 오늘은 계량기함 보온 확인";waterShort="계량기 보온 확인";}
+  else if(t>=1){water="계량기함에 헌 옷·보온재 채워 두기";waterShort="계량기 보온만";}
+  else{water="수도는 걱정 안 해도 돼요";waterShort="수도 걱정 없음";}
+  // 세탁기
+  let wash,washShort;
+  if(t===0){wash="세탁기는 그냥 써도 돼요";washShort="세탁기 OK";}
+  else if(t>=3||d>=2){wash="세탁기 쓴 뒤 수도꼭지 잠그고 급수·배수 호스 물 빼기";washShort="세탁기 호스 물 빼기";}
+  else{wash="베란다 세탁기면 쓴 뒤 호스 물 빼기";washShort="베란다면 호스 물 빼기";}
+  const dt=new Date();
+  res={h,ht,dur:DUR[d],temp:TEMP[t],v,screen,reasons,power,water,waterShort,wash,washShort,setT,
+    cond:`${h.short} · ${ht.short} · ${DUR[d].short} · ${TEMP[t].short}`,
+    date:`${dt.getFullYear()}. ${dt.getMonth()+1}. ${dt.getDate()}.`};
+  return null;
+}
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=judge();if(err){$("formError").textContent=err;return;}
+  $("resHead").innerHTML=res.v.head;$("resSub").textContent=res.v.sub;
+  const todo=[`${res.v.label}: ${res.screen}`,res.power,res.water,res.wash];
+  $("todo").innerHTML=todo.map(t=>`<li>${t}</li>`).join("");
+  const rows=[["집",res.h.label],["난방",res.ht.label],["비우는 시간",res.dur.label],["최저기온",res.temp.label],["판결",res.v.label],["이유",res.reasons[0]]];
+  $("calcRows").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  $("saveMsg").textContent="";
+  $("inputPage").hidden=true;$("resultPage").hidden=false;window.scrollTo(0,0);
+  await makeCard();
+});
+function back(){$("resultPage").hidden=true;$("inputPage").hidden=false;window.scrollTo(0,0);}
+$("againBtn").onclick=back;$("brandBack").onclick=back;
+
+// ---------- 판결 카드 (1080×1920) ----------
+const BH='"Black Han Sans", sans-serif',GD='"Gowun Dodum", sans-serif',AR='Arial, sans-serif';
+function spaced(x,text,cx,y,gap){const ch=[...text];const w=ch.reduce((a,c)=>a+x.measureText(c).width,0)+gap*(ch.length-1);let p=cx-w/2;const al=x.textAlign;x.textAlign="left";ch.forEach(c=>{x.fillText(c,p,y);p+=x.measureText(c).width+gap;});x.textAlign=al;}
+function wrapLines(x,text,maxW){const words=text.split(" "),lines=[];let cur="";
+  words.forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});
+  if(cur)lines.push(cur);return lines;}
+function star(x,cx,cy,r,color){x.save();x.fillStyle=color;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rr=i%2?r*.28:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fill();x.restore();}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function fit(x,text,font,size,min,maxW){let s=size;x.font=font(s);while(x.measureText(text).width>maxW&&s>min){s-=2;x.font=font(s);}return s;}
+
+function drawCard(){
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d"),INK="#252321",GREY="#8A837B",L=96,R=W-96,HEAT="#FF7A2F",COLD="#3D8BFF";
+  x.fillStyle="#FFFDF8";x.fillRect(0,0,W,H);
+  x.strokeStyle="#E8DCCD";x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);
+  star(x,150,170,30,"#FFCF4A");star(x,930,150,26,HEAT);star(x,890,215,12,COLD);
+  x.textBaseline="alphabetic";x.textAlign="center";
+  // 머리
+  x.fillStyle=HEAT;x.font=`bold 22px ${AR}`;spaced(x,"THE BOILER COURT",540,250,8);
+  x.fillStyle=INK;x.font=`112px ${BH}`;spaced(x,"보일러 판결",540,370,4);
+  // 조건 칩
+  x.font=`30px ${GD}`;const cond=res.cond;const cw=x.measureText(cond).width+64;
+  x.fillStyle="#F4EEE6";rr(x,540-cw/2,410,cw,62,31);x.fill();
+  x.fillStyle="#5C5650";x.fillText(cond,540,452);
+  // 조절기 본체
+  const dx=L,dy=530,dw=R-L,dh=610;
+  x.fillStyle="rgba(60,40,20,.14)";rr(x,dx+8,dy+18,dw,dh,56);x.fill();
+  x.fillStyle="#2B2926";rr(x,dx,dy,dw,dh,56);x.fill();
+  // 화면
+  const sx=dx+44,sy=dy+44,sw=dw-88,sh=380;
+  const g=x.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,"#FFE6D1");g.addColorStop(1,"#FFCFA6");
+  x.fillStyle=g;rr(x,sx,sy,sw,sh,30);x.fill();
+  x.fillStyle="rgba(255,255,255,.35)";rr(x,sx+14,sy+12,sw-28,10,5);x.fill();
+  x.fillStyle="#A4501A";x.font=`bold 26px ${AR}`;x.textAlign="left";x.fillText("VERDICT",sx+40,sy+64);
+  x.textAlign="right";x.font=`26px ${GD}`;x.fillText(res.date,sx+sw-40,sy+64);
+  x.textAlign="center";x.fillStyle="#2B2926";
+  fit(x,res.v.big,s=>`${s}px ${BH}`,150,90,sw-80);x.fillText(res.v.big,540,sy+225);
+  x.fillStyle="#8E4214";fit(x,res.screen,s=>`bold ${s}px ${GD}`,52,34,sw-80);x.fillText(res.screen,540,sy+315);
+  // 버튼 4개
+  const labels=["끄기","온도","외출","예약"],by=sy+sh+44,bw=(sw-3*22)/4,bh=96;
+  labels.forEach((t,i)=>{const bx=sx+i*(bw+22),on=i===res.v.btn;
+    x.fillStyle=on?HEAT:"#45413C";rr(x,bx,by,bw,bh,22);x.fill();
+    if(on){x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=3;rr(x,bx+5,by+5,bw-10,bh-10,18);x.stroke();}
+    x.fillStyle=on?"#fff":"#B9B1A7";x.font=`${on?"bold ":""}34px ${GD}`;x.fillText(t,bx+bw/2,by+60);});
+  // 전원 안내
+  let y=dy+dh+90;
+  x.fillStyle=INK;fit(x,res.power,s=>`bold ${s}px ${GD}`,40,30,R-L-120);
+  x.beginPath();x.fillStyle=HEAT;const pw=x.measureText(res.power).width;x.arc(540-pw/2-34,y-13,12,0,Math.PI*2);x.fill();
+  x.fillStyle=INK;x.fillText(res.power,540+12,y);
+  // 이유
+  y+=80;const maxW=R-L-70;let size=33;x.font=`${size}px ${GD}`;
+  let blocks=res.reasons.map(t=>wrapLines(x,t,maxW));
+  x.textAlign="left";
+  blocks.forEach((lines,i)=>{
+    star(x,L+18,y-size*.35,15,i%2?COLD:HEAT);
+    x.fillStyle="#3d3a36";x.font=`${size}px ${GD}`;lines.forEach((ln,j)=>x.fillText(ln,L+56,y+j*size*1.45));
+    y+=lines.length*size*1.45+22;
+  });
+  // 수도·세탁기 칸
+  const ty=Math.max(y+40,1530),tw=(R-L-24)/2,th=170;
+  [["수도",res.waterShort],["세탁기",res.washShort]].forEach((p,i)=>{
+    const tx=L+i*(tw+24);x.fillStyle="#E8F1FF";rr(x,tx,ty,tw,th,28);x.fill();
+    x.textAlign="center";x.fillStyle=COLD;x.font=`bold 28px ${GD}`;x.fillText(p[0],tx+tw/2,ty+56);
+    x.fillStyle="#1B3F80";fit(x,p[1],s=>`${s}px ${BH}`,46,30,tw-40);x.fillText(p[1],tx+tw/2,ty+124);
+  });
+  // 워터마크
+  x.fillStyle="#E3DDD3";x.fillRect(96,1790,W-192,3);
+  x.textAlign="left";x.fillStyle=INK;x.font=`bold 32px ${AR}`;x.fillText("PickTool",96,1846);
+  x.textAlign="right";x.fillStyle=GREY;x.font=`26px ${AR}`;x.fillText("#15 · tools.irukabloom.com",W-96,1844);
+  return c;
+}
+async function makeCard(){
+  const txt="보일러판결끄기온도외출예약수도세탁기꺼도돼요2도낮추기모드난방동파만막기시간마다분°→OFF.,~-·()0123456789 "+res.cond+res.v.big+res.screen+res.power+res.waterShort+res.washShort+res.reasons.join("");
+  try{await Promise.all([document.fonts.load(`400 84px "Black Han Sans"`,txt),document.fonts.load(`400 31px "Gowun Dodum"`,txt)]);}catch(e){}
+  const c=drawCard();
+  lastBlob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(cardUrl)URL.revokeObjectURL(cardUrl);
+  cardUrl=URL.createObjectURL(lastBlob);$("cardImg").src=cardUrl;
+  shareFile=null;$("shareImgBtn").hidden=true;
+  if(navigator.canShare){const f=new File([lastBlob],fileName(),{type:"image/png"});try{if(navigator.canShare({files:[f]})){shareFile=f;$("shareImgBtn").hidden=false;}}catch(e){}}
+}
+function fileName(){return `보일러판결-${res.v.label.replace(/\s/g,"")}.png`;}
+$("saveBtn").onclick=()=>{
+  if(!lastBlob)return;
+  try{const u=URL.createObjectURL(lastBlob),a=document.createElement("a");a.href=u;a.download=fileName();
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+    $("saveMsg").textContent="저장했어요. 안 보이면 이미지를 길게 눌러 저장하세요";
+  }catch(e){$("saveMsg").textContent="저장이 안 되면 이미지를 길게 눌러 저장하세요";}
+};
+$("shareImgBtn").onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile],title:"보일러 판결"});}catch(e){}};
+})();
+</script>
+
+<!-- 블로그 글 안에 끼워 넣을 때(?embed=1): 높이를 글에 알려 줌 -->
+<style>.is-embed footer.site{display:none}</style>
+<script>(function(){if(!/[?&]embed=1/.test(location.search)||window.parent===window)return;document.documentElement.classList.add("is-embed");function s(){parent.postMessage({type:"iruka-tool-height",height:Math.ceil(document.documentElement.scrollHeight)},"*")}addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,300)})();</script>
+</body>
+</html>
