@@ -1,5 +1,5 @@
 /* 픽툴 웹툴 번호·키워드 검색창
-   - 해민로그(category/life-webtools) 상단에 번호(#01~#14)·키워드 즉시 검색창을 붙임
+   - 해민로그(category/life-webtools) 상단에 번호(#01~#15)·키워드 즉시 검색창을 붙임
    - 번호는 01/#01/1, 공휴일 달력은 02-2 로도 찾힘
    - 다른 페이지에서는 아무것도 하지 않음
 */
@@ -24,9 +24,10 @@
     { n: '11', t: '결혼식 갈까 말까 판결', d: '안 친한 사람 결혼식, 참석·봉투만·안 가도 됨 판결문 만들어 저장', u: 'https://haeminlog.com/webtool-11-hagaek/', k: '결혼식 갈까 말까 참석 봉투만 안가도됨 하객 판결 판결문 청첩장 축의금 직장동료 안친한친구 지인 초대받았을때 가야할까 모바일청첩장 결혼식참석예절' },
     { n: '12', t: '신칸센 캐리어 판정기', d: '내 캐리어가 신칸센 특대 수하물 예약 대상인지 세 변 합 160cm로 판정', u: 'https://haeminlog.com/webtool-12-shinkansen/', k: '신칸센 캐리어 특대 수하물 특대석 예약 세변합 160cm 250cm 28인치 30인치 코인로커 일본여행 도카이도 산요 도호쿠 수하물 1000엔' },
     { n: '13', t: '돈키호테 쇼핑리스트 메이커', d: '추천템 눌러 담으면 합계·면세·쿠폰까지 계산해 리스트 이미지 한 장으로', u: 'https://haeminlog.com/webtool-13-donki/', k: '돈키호테 쇼핑리스트 쇼핑 리스트 면세 면세한도 5000엔 쿠폰 일본여행 도쿄 오사카 추천템 기념품 선물 합계 엔화 환율 800달러 리펀드 부탁 쇼핑목록' },
-    { n: '14', t: '선물 얼마짜리 판결', d: '친구 생일·집들이·출산·환갑·연인 선물, 얼마가 적당한지 판결 카드로', u: 'https://haeminlog.com/webtool-14-seonmul/', k: '선물 얼마 선물 가격 적당한 금액 친구 생일 선물 집들이 선물 출산 선물 환갑 칠순 부모님 선물 여자친구 남자친구 연인 기념일 선물 가격대 판결 선물법원 축의금 답례품 얼마짜리' }
+    { n: '14', t: '선물 얼마짜리 판결', d: '친구 생일·집들이·출산·환갑·연인 선물, 얼마가 적당한지 판결 카드로', u: 'https://haeminlog.com/webtool-14-seonmul/', k: '선물 얼마 선물 가격 적당한 금액 친구 생일 선물 집들이 선물 출산 선물 환갑 칠순 부모님 선물 여자친구 남자친구 연인 기념일 선물 가격대 판결 선물법원 축의금 답례품 얼마짜리' },
+    { n: '15', t: '보일러 끌까 말까 판결', d: '집·난방 방식·비우는 시간·최저기온으로 끄기·2도 낮추기·외출 모드·예약 난방 판결, 수도·세탁기 동파 안내까지', u: 'https://haeminlog.com/webtool-15-boiler/', k: '보일러 외출 외출모드 보일러 끄기 끌까 말까 난방비 겨울 난방비 절약 동파 방지 수도 계량기 수도꼭지 세탁기 호스 한파 영하 지역난방 개별난방 예약 난방 아파트 원룸 빌라 오피스텔 단독주택 집 비울 때 며칠 여행 명절' }
   ];
-  var CH = [['#01', '알바 벽', 0], ['#02', '연차', 1], ['#02', '공휴일', 2], ['#03', '축의금', 3], ['#04', '상장', 4], ['#05', '빙고', 5], ['#06', '물가', 6], ['#07', '오미쿠지', 7], ['#08', '월급날', 8], ['#09', '지름 판결문', 9], ['#10', '덕질 영수증', 10], ['#11', '결혼식 판결', 11], ['#12', '캐리어 판정', 12], ['#13', '돈키호테 리스트', 13], ['#14', '선물 판결', 14]];
+  var CH = [['#01', '알바 벽', 0], ['#02', '연차', 1], ['#02', '공휴일', 2], ['#03', '축의금', 3], ['#04', '상장', 4], ['#05', '빙고', 5], ['#06', '물가', 6], ['#07', '오미쿠지', 7], ['#08', '월급날', 8], ['#09', '지름 판결문', 9], ['#10', '덕질 영수증', 10], ['#11', '결혼식 판결', 11], ['#12', '캐리어 판정', 12], ['#13', '돈키호테 리스트', 13], ['#14', '선물 판결', 14], ['#15', '보일러 판결', 15]];
 
   for (var i = 0; i < D.length; i++) {
     D[i].h = ('#' + D[i].n + ' ' + D[i].n + ' ' + (D[i].a || '') + ' ' + D[i].t + ' ' + D[i].d + ' ' + D[i].k).toLowerCase();
@@ -67,11 +68,11 @@
   w.id = 'wtb-widget';
   w.className = 'wtb';
   w.innerHTML = ''
-    + '<p class="wtb-kick">PICKTOOL · #01–#14</p>'
+    + '<p class="wtb-kick">PICKTOOL · #01–#15</p>'
     + '<p class="wtb-h">번호로 바로 찾기</p>'
     + '<p class="wtb-p">번호(예: 05)나 이름을 넣으면 바로 나와요. 아래 칩을 누르면 한 번에 이동합니다.</p>'
     + '<label class="wtb-sr" for="wtb-q">웹툴 번호나 이름으로 찾기</label>'
-    + '<input id="wtb-q" class="wtb-q" type="search" placeholder="번호(#14)나 이름으로 찾기" autocomplete="off" enterkeyhint="search" aria-controls="wtb-list">'
+    + '<input id="wtb-q" class="wtb-q" type="search" placeholder="번호(#15)나 이름으로 찾기" autocomplete="off" enterkeyhint="search" aria-controls="wtb-list">'
     + '<p class="wtb-tip" id="wtb-tip" aria-live="polite"></p>'
     + '<div class="wtb-chips" id="wtb-chips"></div>'
     + '<ul class="wtb-list" id="wtb-list"></ul>';
@@ -143,14 +144,14 @@
   function render() {
     var q = norm(inp.value);
     list.innerHTML = '';
-    if (!q) { tip.textContent = '#01~#14 중에 고르거나, 이름 한 글자만 넣어 보세요.'; return; }
+    if (!q) { tip.textContent = '#01~#15 중에 고르거나, 이름 한 글자만 넣어 보세요.'; return; }
     var toks = q.split(' '), res = [];
     for (var i = 0; i < D.length; i++) {
       var ok = true;
       for (var j = 0; j < toks.length; j++) if (!hit(D[i], toks[j])) { ok = false; break; }
       if (ok) res.push(D[i]);
     }
-    if (!res.length) { tip.textContent = '그 번호나 이름은 아직 없어요. #01~#14를 눌러 보세요.'; return; }
+    if (!res.length) { tip.textContent = '그 번호나 이름은 아직 없어요. #01~#15를 눌러 보세요.'; return; }
     tip.textContent = res.length + '개 찾았어요. 누르면 바로 이동해요.';
     for (var r = 0; r < res.length; r++) list.appendChild(row(res[r]));
   }
